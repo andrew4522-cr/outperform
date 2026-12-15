@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="630" fill="#0E0E11"/>
+  <rect width="1200" height="630" fill="url(#grid)"/>
+
+  <!-- Top Pill -->
+  <rect x="72" y="68" width="470" height="40" rx="20" fill="rgba(5,150,105,0.16)" stroke="rgba(5,150,105,0.45)" stroke-width="1.5"/>
+  <circle cx="96" cy="88" r="6" fill="#059669"/>
+  <text x="114" y="94" fill="#059669" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" font-weight="700" letter-spacing="1">100% FREE FOREVER (€0) • OPEN-SOURCE</text>
+
+  <!-- Brand -->
+  <text x="1128" y="95" text-anchor="end" fill="#F6F4EE" font-family="system-ui, -apple-system, sans-serif" font-size="24" font-weight="800" letter-spacing="1.5">OUTPERFORM</text>
+
+  <!-- Main Headline -->
+  <text x="72" y="218" fill="#F6F4EE" font-family="Georgia, serif" font-size="74" font-weight="400">Stop paying <tspan fill="#FF3D1F" font-style="italic">€500+/mo</tspan></text>
+  <text x="72" y="302" fill="#F6F4EE" font-family="Georgia, serif" font-size="74" font-weight="400">for bloated tools.</text>
+  <text x="72" y="388" fill="#F6F4EE" font-family="Georgia, serif" font-size="74" font-weight="400">Grow faster for <tspan fill="#059669" font-style="italic">€0.</tspan></text>
+
+  <!-- Bottom Cards -->
+  <rect x="72" y="452" width="330" height="114" rx="20" fill="#16161B" stroke="rgba(255,255,255,0.14)"/>
+  <text x="100" y="502" fill="#059669" font-family="system-ui, sans-serif" font-size="38" font-weight="800">4 Free AI Tools</text>
+  <text x="100" y="538" fill="#9D9CA6" font-family="system-ui, sans-serif" font-size="16">Prospector • Video • Radar • PStack</text>
+
+  <rect x="428" y="452" width="330" height="114" rx="20" fill="#16161B" stroke="rgba(255,255,255,0.14)"/>
+  <text x="456" y="502" fill="#FF3D1F" font-family="system-ui, sans-serif" font-size="38" font-weight="800">220 Playbooks</text>
+  <text x="456" y="538" fill="#9D9CA6" font-family="system-ui, sans-serif" font-size="16">Ready-to-run prompts across 12 channels</text>
+
+  <rect x="784" y="452" width="344" height="114" rx="20" fill="#16161B" stroke="rgba(255,255,255,0.14)"/>
+  <text x="812" y="502" fill="#F6F4EE" font-family="system-ui, sans-serif" font-size="38" font-weight="800">€0 Forever</text>
+  <text x="812" y="538" fill="#9D9CA6" font-family="system-ui, sans-serif" font-size="16">Created by Andrew Anderson</text>
+</svg>

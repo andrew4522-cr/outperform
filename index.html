@@ -1,0 +1,2506 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OUTPERFORM — 4 Free AI Tools I Created &amp; 220 Free Growth Playbooks (€0 Forever)</title>
+  <meta name="description" content="Stop paying €500+/mo for bloated marketing &amp; sales tools. Grab 4 free, open-source AI tools and 220 ready-to-run growth playbooks across 12 channels — 100% free forever (€0)." />
+  <meta name="author" content="Andrew Anderson" />
+  <meta name="theme-color" content="#0E0E11" />
+  <link rel="canonical" href="https://andrew4522-cr.github.io/outperform/" />
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://andrew4522-cr.github.io/outperform/" />
+  <meta property="og:title" content="OUTPERFORM — 4 Free AI Tools &amp; 220 Free Growth Playbooks (€0 Forever)" />
+  <meta property="og:description" content="4 open-source AI tools + 220 ready-to-run growth playbooks to replace €500+/mo in bloated SaaS. No paywalls, no credit card, €0 forever." />
+  <meta property="og:image" content="https://andrew4522-cr.github.io/outperform/og-image.svg" />
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="OUTPERFORM — 4 Free AI Tools &amp; 220 Free Growth Playbooks (€0)" />
+  <meta name="twitter:description" content="4 open-source AI tools + 220 ready-to-run growth playbooks across 12 channels. Built to replace €500+/mo in bloated SaaS — €0 forever." />
+  <meta name="twitter:image" content="https://andrew4522-cr.github.io/outperform/og-image.svg" />
+
+  <!-- Crisp Inline SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230E0E11'/%3E%3Ccircle cx='32' cy='32' r='16' fill='none' stroke='%23F6F4EE' stroke-width='6'/%3E%3Ccircle cx='48' cy='16' r='6' fill='%23059669'/%3E%3C/svg%3E" />
+
+  <!-- Google Fonts: Instrument Serif, Space Grotesk, Plus Jakarta Sans, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            alabaster: '#F6F4EE',
+            alabaster2: '#ECE8DF',
+            obsidian: '#0E0E11',
+            obsidian2: '#16161B',
+            obsidian3: '#202028',
+            vermilion: '#FF3D1F',
+            emeraldFree: '#059669',
+            hairline: '#E2DFD7',
+            hairlineDark: 'rgba(255,255,255,0.12)',
+            muted: '#66656E',
+            mutedDark: '#9D9CA6'
+          },
+          fontFamily: {
+            serif: ['Instrument Serif', 'Georgia', 'serif'],
+            display: ['Space Grotesk', 'system-ui', 'sans-serif'],
+            sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      background-color: #F6F4EE;
+      color: #0E0E11;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Subtle architectural grids */
+    .grid-alabaster {
+      background-size: 36px 36px;
+      background-image:
+        linear-gradient(to right, rgba(14,14,17,0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(14,14,17,0.035) 1px, transparent 1px);
+    }
+    .grid-obsidian {
+      background-size: 48px 48px;
+      background-image:
+        linear-gradient(to right, rgba(255,255,255,0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,0.035) 1px, transparent 1px);
+    }
+
+    /* Kinetic Marquee Ticker */
+    @keyframes tickerScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .ticker-track {
+      display: flex;
+      width: max-content;
+      animation: tickerScroll 34s linear infinite;
+    }
+    .ticker-track:hover { animation-play-state: paused; }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #F6F4EE; }
+    ::-webkit-scrollbar-thumb { background: #C7C3B8; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #FF3D1F; }
+
+    /* Slide-over Drawer */
+    #playbookDrawer {
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    #playbookDrawer.closed { transform: translateX(100%); }
+    #playbookDrawer.open { transform: translateX(0%); }
+
+    /* Modal pop animation */
+    @keyframes modalPop {
+      from { opacity: 0; transform: scale(0.96) translateY(10px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .modal-pop { animation: modalPop 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+    /* Toast animation */
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .toast-in { animation: toastIn 0.25s ease forwards; }
+
+    /* Emerald pulse */
+    @keyframes emeraldPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(5, 150, 105, 0.5); }
+      50% { box-shadow: 0 0 0 6px rgba(5, 150, 105, 0); }
+    }
+    .free-dot { animation: emeraldPulse 2.2s infinite; }
+
+    /* Reduced motion accessibility */
+    @media (prefers-reduced-motion: reduce) {
+      .ticker-track, .free-dot, .modal-pop, .toast-in { animation: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-alabaster text-obsidian antialiased selection:bg-vermilion selection:text-alabaster">
+
+  <!-- =================================================================== -->
+  <!-- 1. STICKY TOP NAVIGATION                                            -->
+  <!-- =================================================================== -->
+  <header class="sticky top-0 z-50 bg-alabaster/90 backdrop-blur-xl border-b border-hairline">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <!-- Brand Mark + 100% FREE Pill -->
+      <div class="flex items-center gap-3">
+        <a href="#top" class="font-display font-bold text-xl tracking-tight text-obsidian flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-emeraldFree free-dot"></span>
+          <span>OUTPERFORM</span>
+        </a>
+        <span class="hidden sm:inline-flex items-center px-2.5 py-1 rounded-full bg-emeraldFree/10 border border-emeraldFree/25 text-emeraldFree font-mono text-[11px] font-bold">
+          100% FREE • €0
+        </span>
+      </div>
+
+      <!-- Center Nav Links -->
+      <nav aria-label="Main navigation" class="hidden lg:flex items-center gap-7 text-sm font-semibold text-muted">
+        <a href="#my-tools" class="hover:text-obsidian transition-colors">My 4 Free Tools</a>
+        <a href="#solve" class="hover:text-obsidian transition-colors">Solve a Problem</a>
+        <a href="#playbooks" class="hover:text-obsidian transition-colors">220 Free Playbooks</a>
+        <a href="#stack" class="hover:text-obsidian transition-colors">My Free Stack</a>
+      </nav>
+
+      <!-- Right Actions -->
+      <div class="flex items-center gap-2">
+        <button id="openCmdBtn" aria-label="Quick search tools and playbooks" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-hairline bg-white hover:border-obsidian text-xs font-semibold text-muted hover:text-obsidian transition-colors">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <kbd id="navKbdHint" class="font-mono text-[10px] text-obsidian">⌘K</kbd>
+        </button>
+
+        <a href="#stack" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-hairline bg-white hover:border-obsidian text-xs font-bold text-obsidian transition-colors">
+          <span>Free Stack</span>
+          <span id="navStackCount" class="px-1.5 py-0.5 rounded-full bg-emeraldFree/15 text-emeraldFree font-mono text-[11px]">0</span>
+        </a>
+
+        <button onclick="window.__openAutoPopup({ source: 'Header CTA' })" class="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-full bg-vermilion hover:bg-vermilion/90 text-alabaster text-xs font-bold shadow-md shadow-vermilion/20 transition-all">
+          <span>Automate For Me ⚡</span>
+        </button>
+
+        <!-- Mobile Menu Toggle -->
+        <button id="mobileMenuBtn" aria-label="Toggle mobile menu" aria-expanded="false" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-full border border-hairline bg-white text-obsidian hover:border-obsidian transition-colors">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobileMenu" class="hidden lg:hidden border-t border-hairline bg-alabaster px-4 py-3 space-y-1.5">
+      <a href="#my-tools" class="mobile-nav-link block px-3 py-2 rounded-xl text-sm font-semibold text-obsidian hover:bg-white">My 4 Free Tools</a>
+      <a href="#solve" class="mobile-nav-link block px-3 py-2 rounded-xl text-sm font-semibold text-obsidian hover:bg-white">Solve a Problem</a>
+      <a href="#playbooks" class="mobile-nav-link block px-3 py-2 rounded-xl text-sm font-semibold text-obsidian hover:bg-white">220 Free Playbooks</a>
+      <a href="#stack" class="mobile-nav-link flex items-center justify-between px-3 py-2 rounded-xl text-sm font-semibold text-obsidian hover:bg-white">
+        <span>My Free Stack</span>
+        <span id="mobileStackCount" class="px-2 py-0.5 rounded-full bg-emeraldFree/15 text-emeraldFree font-mono text-xs">0</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- =================================================================== -->
+  <!-- 2. HERO SECTION (EDITORIAL IMPACT, BENEFIT-FIRST)                   -->
+  <!-- =================================================================== -->
+  <section id="top" class="relative grid-alabaster border-b border-hairline overflow-hidden">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pt-14 sm:pt-20 pb-14 sm:pb-20">
+      <!-- Eyebrow Badge -->
+      <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-emeraldFree/10 border border-emeraldFree/25 text-emeraldFree font-mono text-[11px] font-bold tracking-wide uppercase mb-7">
+        <span class="w-1.5 h-1.5 rounded-full bg-emeraldFree"></span>
+        <span>100% FREE FOREVER (€0) • 4 AI TOOLS I CREATED + 220 GROWTH PLAYBOOKS</span>
+      </div>
+
+      <!-- Monumental Editorial Headline -->
+      <div class="max-w-5xl">
+        <h1 class="font-serif text-5xl sm:text-7xl lg:text-[5.6rem] leading-[0.96] tracking-tight text-obsidian">
+          Stop paying <span class="italic text-vermilion">€500+/mo</span> for bloated tools.
+          <span class="block mt-1">Grow faster for <span class="italic text-emeraldFree">€0.</span></span>
+        </h1>
+
+        <p class="mt-6 text-base sm:text-xl text-muted max-w-3xl leading-relaxed">
+          I created <strong class="text-obsidian">4 free, open-source AI tools</strong> that find decision-maker leads, fix your short-form videos, catch live buyers on LinkedIn &amp; X, and keep your automations mistake-free—then paired them with <strong class="text-obsidian">220 free, ready-to-run growth playbooks</strong>. No subscriptions, no paywalls, no credit card.
+        </p>
+
+        <!-- Dual CTAs -->
+        <div class="mt-9 flex flex-wrap items-center gap-3.5">
+          <a href="#my-tools" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-obsidian hover:bg-obsidian2 text-alabaster font-bold text-sm transition-all shadow-lg">
+            <span>Explore My 4 Free Tools ↓</span>
+          </a>
+          <a href="#solve" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full border border-hairline bg-white hover:border-obsidian text-obsidian font-bold text-sm transition-all">
+            <span>Build My Free Plan →</span>
+          </a>
+          <button onclick="window.__openAutoPopup({ source: 'Hero Secondary CTA' })" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full border-2 border-vermilion text-vermilion hover:bg-vermilion hover:text-alabaster font-bold text-sm transition-all">
+            <span>Want Me to Automate This For You? ⚡</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 3 Clean Stat Blocks -->
+      <div class="mt-14 grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="p-6 rounded-2xl border border-hairline bg-white shadow-sm">
+          <div class="font-display text-4xl sm:text-5xl font-bold text-emeraldFree">€0</div>
+          <div class="mt-1.5 font-bold text-sm text-obsidian">Cost Forever</div>
+          <div class="text-xs text-muted mt-0.5">Everything on this site is 100% free — no paywalls</div>
+        </div>
+        <div class="p-6 rounded-2xl border border-hairline bg-white shadow-sm">
+          <div class="font-display text-4xl sm:text-5xl font-bold text-obsidian">4 Free AI Tools</div>
+          <div class="mt-1.5 font-bold text-sm text-obsidian">Created &amp; Open-Sourced by Me</div>
+          <div class="text-xs text-muted mt-0.5">Built to replace €1,250+/mo in bloated SaaS subscriptions</div>
+        </div>
+        <div class="p-6 rounded-2xl border border-hairline bg-white shadow-sm">
+          <div class="font-display text-4xl sm:text-5xl font-bold text-vermilion">220 Free</div>
+          <div class="mt-1.5 font-bold text-sm text-obsidian">Ready-to-Run Growth Playbooks</div>
+          <div class="text-xs text-muted mt-0.5">Across 12 marketing &amp; revenue channels</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================================================================== -->
+  <!-- KINETIC TICKER STRIP                                                -->
+  <!-- =================================================================== -->
+  <div class="bg-obsidian text-alabaster border-b border-hairlineDark py-3 overflow-hidden select-none">
+    <div class="ticker-track font-mono text-xs font-semibold tracking-wider uppercase">
+      <div class="flex items-center gap-8 pr-8">
+        <span class="text-emeraldFree">● ALL 4 AI TOOLS: €0</span>
+        <span>ALL 220 GROWTH PLAYBOOKS: €0</span>
+        <span class="text-vermilion">● BUILT TO REPLACE €2,000+/MO IN BLOATED SOFTWARE</span>
+        <button onclick="window.__openAutoPopup({ source: 'Ticker Strip' })" class="underline decoration-vermilion underline-offset-4 hover:text-vermilion transition-colors">WANT IT ON AUTOPILOT? LET ME AUTOMATE IT FOR YOU ⚡</button>
+        <span class="text-emeraldFree">● CREATED &amp; OPEN-SOURCED BY ANDREW ANDERSON</span>
+      </div>
+      <div class="flex items-center gap-8 pr-8" aria-hidden="true">
+        <span class="text-emeraldFree">● ALL 4 AI TOOLS: €0</span>
+        <span>ALL 220 GROWTH PLAYBOOKS: €0</span>
+        <span class="text-vermilion">● BUILT TO REPLACE €2,000+/MO IN BLOATED SOFTWARE</span>
+        <button onclick="window.__openAutoPopup({ source: 'Ticker Strip' })" tabindex="-1" class="underline decoration-vermilion underline-offset-4 hover:text-vermilion transition-colors">WANT IT ON AUTOPILOT? LET ME AUTOMATE IT FOR YOU ⚡</button>
+        <span class="text-emeraldFree">● CREATED &amp; OPEN-SOURCED BY ANDREW ANDERSON</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- 3. FRONT & CENTER: THE 4 FREE AI TOOLS I CREATED (DARK OBSIDIAN)    -->
+  <!-- =================================================================== -->
+  <section id="my-tools" class="bg-obsidian text-alabaster grid-obsidian py-16 sm:py-24 border-b border-hairlineDark">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Section Header -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+        <div class="max-w-3xl">
+          <div class="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-widest text-emeraldFree mb-3">
+            <span>BUILT BY ME • OPEN-SOURCE • €0 FOREVER</span>
+          </div>
+          <h2 class="font-serif text-4xl sm:text-6xl leading-[1.0] text-alabaster">
+            Four Free AI Tools I Created to Solve Your Most <span class="italic text-vermilion">Expensive Growth Headaches.</span>
+          </h2>
+        </div>
+        <p class="text-sm sm:text-base text-mutedDark max-w-md leading-relaxed">
+          Every one of these is 100% free (€0) to clone and run today. Want one wired straight into your business on autopilot? Hit the automate button on any card.
+        </p>
+      </div>
+
+      <!-- 2x2 Flagship Cards Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- TOOL 1: Outreach Prospector MCP -->
+        <article class="rounded-3xl border border-hairlineDark bg-obsidian2 p-6 sm:p-8 flex flex-col justify-between gap-6 hover:border-alabaster/30 transition-all">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <span class="px-3 py-1 rounded-full bg-emeraldFree/15 border border-emeraldFree/30 text-emeraldFree font-mono text-[11px] font-bold">
+                CREATED BY ME • FREE (€0) • REPLACES €500+/MO SALES TOOLS
+              </span>
+              <div class="flex items-center gap-2">
+                <span data-gh-stars="outreach-prospector-mcp" class="hidden px-2 py-0.5 rounded-full bg-obsidian3 border border-hairlineDark font-mono text-[11px] text-alabaster"></span>
+                <span class="font-mono text-xs text-mutedDark">01 / 04</span>
+              </div>
+            </div>
+
+            <h3 class="font-display text-2xl sm:text-3xl font-bold text-alabaster">Outreach Prospector MCP</h3>
+            <p class="mt-2 font-serif italic text-xl sm:text-2xl text-vermilion leading-snug">
+              Find CEOs &amp; Decision-Makers Ready to Buy—Without €500+/mo Subscriptions
+            </p>
+
+            <p class="mt-4 text-sm text-alabaster/80 leading-relaxed">
+              A free AI plugin I created that replaces expensive (€500+/mo) B2B sales and recruiting software. It scans 6 major job boards (Greenhouse, Ashby, Lever, Workable, SmartRecruiters &amp; Recruitee) for companies hiring senior roles, finds the actual decision-makers (CEO, COO, CMO) and their real work emails, drafts personalized cold emails or LinkedIn messages, and blocks embarrassing mistakes like emailing <code class="font-mono text-xs bg-obsidian3 px-1.5 py-0.5 rounded text-alabaster">info@</code> inboxes or sending broken <code class="font-mono text-xs bg-obsidian3 px-1.5 py-0.5 rounded text-alabaster">{first_name}</code> tags.
+            </p>
+
+            <ul class="mt-4 space-y-2 text-xs text-mutedDark">
+              <li class="flex items-start gap-2"><span class="text-emeraldFree font-bold">✓</span><span>Scans 6 major job boards for active senior hiring signals</span></li>
+              <li class="flex items-start gap-2"><span class="text-emeraldFree font-bold">✓</span><span>Finds real CEO, COO &amp; CMO work emails (blocks generic info@ inboxes)</span></li>
+              <li class="flex items-start gap-2"><span class="text-emeraldFree font-bold">✓</span><span>Drafts tailored cold emails &amp; LinkedIn messages with zero broken tags</span></li>
+            </ul>
+          </div>
+
+          <div class="pt-5 border-t border-hairlineDark space-y-3">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <a href="https://github.com/andrew4522-cr/outreach-prospector-mcp" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-alabaster text-obsidian hover:bg-white text-xs font-bold transition-colors">
+                <span>GitHub (Free €0)</span><span>↗</span>
+              </a>
+              <a href="https://glama.ai/mcp/servers/andrew4522-cr/outreach-prospector-mcp" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-hairlineDark hover:border-alabaster text-alabaster text-xs font-bold transition-colors">
+                <span>Glama Directory</span><span>↗</span>
+              </a>
+              <button onclick="window.__copyClone('outreach-prospector-mcp')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-hairlineDark hover:border-emeraldFree text-mutedDark hover:text-alabaster font-mono text-[11px] font-semibold transition-colors">
+                <span>Copy git clone</span>
+              </button>
+            </div>
+            <div class="flex flex-wrap items-center gap-2.5">
+              <button data-stack-tool="prospector" onclick="window.__toggleToolInStack('prospector')" class="tool-stack-btn flex-1 sm:flex-none px-4 py-2.5 rounded-full border border-hairlineDark bg-obsidian3 hover:border-emeraldFree text-alabaster text-xs font-bold transition-colors">
+                + Add to Free Stack
+              </button>
+              <button onclick="window.__openAutoPopup({ source: 'Outreach Prospector MCP', preselect: ['prospector'], goal: 'I want to automate B2B lead finding and personalized outreach using Outreach Prospector MCP.' })" class="flex-1 sm:flex-none px-4 py-2.5 rounded-full bg-vermilion hover:bg-vermilion/90 text-alabaster text-xs font-bold transition-colors">
+                Automate This For Me ⚡
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- TOOL 2: Instagram & TikTok Agent Skill -->
+        <article class="rounded-3xl border border-hairlineDark bg-obsidian2 p-6 sm:p-8 flex flex-col justify-between gap-6 hover:border-alabaster/30 transition-all">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <span class="px-3 py-1 rounded-full bg-emeraldFree/15 border border-emeraldFree/30 text-emeraldFree font-mono text-[11px] font-bold">
+                CREATED BY ME • FREE (€0) • AI VIDEO STRATEGIST
+              </span>
+              <div class="flex items-center gap-2">
+                <span data-gh-stars="instagram-tiktok-agent-skill" class="hidden px-2 py-0.5 rounded-full bg-obsidian3 border border-hairlineDark font-mono text-[11px] text-alabaster"></span>
+                <span class="font-mono text-xs text-mutedDark">02 / 04</span>
+              </div>
+            </div>
+
+            <h3 class="font-display text-2xl sm:text-3xl font-bold text-alabaster">Instagram &amp; TikTok Agent Skill</h3>
+            <p class="mt-2 font-serif italic text-xl sm:text-2xl text-vermilion leading-snug">
+              Turn Flat Reels &amp; TikToks Into Scroll-Stopping Winners
+            </p>
+
+            <p class="mt-4 text-sm text-alabaster/80 leading-relaxed">
+              An AI short-form video strategist and editor in a box that I built to stop early viewer drop-off. It grades your video hooks against 21 proven viral formulas, checks whether your cover image matches the first 3 seconds of your video, highlights filler lines to cut from raw transcripts, diagnoses why viewers swipe away early, and generates 8-slide Instagram carousel decks.
+            </p>
+
+            <ul class="mt-4 space-y-2 text-xs text-mutedDark">
+              <li class="flex items-start gap-2"><span class="text-emeraldFree font-bold">✓</span><span>Grades video hooks against 21 proven viral formulas before you post</span></li>
+              <li class="flex items-start gap-2"><span class="text-emeraldFree font-bold">✓</span><span>Verifies cover-to-3-second match &amp; flags exact filler lines to cut</span></li>
+              <li class="flex items-start gap-2"><span class="text-emeraldFree font-bold">✓</span><span>Diagnoses early drop-off &amp; generates 8-slide Instagram carousel decks</span></li>
+            </ul>
+          </div>
+
+          <div class="pt-5 border-t border-hairlineDark space-y-3">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <a href="https://github.com/andrew4522-cr/instagram-tiktok-agent-skill" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-alabaster text-obsidian hover:bg-white text-xs font-bold transition-colors">
+                <span>GitHub (Free €0)</span><span>↗</span>
+              </a>
+              <button onclick="window.__copyClone('instagram-tiktok-agent-skill')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-hairlineDark hover:border-emeraldFree text-mutedDark hover:text-alabaster font-mono text-[11px] font-semibold transition-colors">
+                <span>Copy git clone</span>
+              </button>
+              <span class="font-mono text-[11px] text-mutedDark">Replaces €250+/mo in video tools</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-2.5">
+              <button data-stack-tool="video" onclick="window.__toggleToolInStack('video')" class="tool-stack-btn flex-1 sm:flex-none px-4 py-2.5 rounded-full border border-hairlineDark bg-obsidian3 hover:border-emeraldFree text-alabaster text-xs font-bold transition-colors">
+                + Add to Free Stack
+              </button>
+              <button onclick="window.__openAutoPopup({ source: 'Instagram & TikTok Agent Skill', preselect: ['video'], goal: 'I want to automate short-form video hook grading, script trimming, and 8-slide Instagram carousels.' })" class="flex-1 sm:flex-none px-4 py-2.5 rounded-full bg-vermilion hover:bg-vermilion/90 text-alabaster text-xs font-bold transition-colors">
+                Automate This For Me ⚡
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- TOOL 3: Snowflake Intent Radar -->
+        <article class="rounded-3xl border border-hairlineDark bg-obsidian2 p-6 sm:p-8 flex flex-col justify-between gap-6 hover:border-alabaster/30 transition-all">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <span class="px-3 py-1 rounded-full bg-emeraldFree/15 border border-emeraldFree/30 text-emeraldFree font-mono text-[11px] font-bold">
+                CREATED BY ME • FREE (€0) • LIVE BUYER ALERTS
+              </span>
+              <div class="flex items-center gap-2">
+                <span data-gh-stars="snowflake-intent-radar" class="hidden px-2 py-0.5 rounded-full bg-obsidian3 border border-hairlineDark font-mono text-[11px] text-alabaster"></span>
+                <span class="font-mono text-xs text-mutedDark">03 / 04</span>
+              </div>
+            </div>
+
+            <h3 class="font-display text-2xl sm:text-3xl font-bold text-alabaster">Snowflake Intent Radar</h3>
+            <p class="mt-2 font-serif italic text-xl sm:text-2xl text-vermilion leading-snug">
+              Reply First to Hot LinkedIn &amp; X Leads While They're Still Looking
+            </p>
+
+            <p class="mt-4 text-sm text-alabaster/80 leading-relaxed">
+              A real-time lead-spotting tool I created for LinkedIn and X (Twitter). It decodes hidden 64-bit Snowflake timestamps inside social media post URLs to spot people actively asking for help or hiring within the last 24 hours, then scores each post from 0 to 100 based on seniority and urgency—so you reply first while the lead is still warm.
+            </p>
+
+            <ul class="mt-4 space-y-2 text-xs text-mutedDark">
+              <li class="flex items-start gap-2"><span class="text-emeraldFree font-bold">✓</span><span>Decodes hidden social URL timestamps to catch fresh 24-hour posts</span></li>
+              <li class="flex items-start gap-2"><span class="text-emeraldFree font-bold">✓</span><span>Scores every buyer from 0 to 100 by seniority &amp; urgency</span></li>
+              <li class="flex items-start gap-2"><span class="text-emeraldFree font-bold">✓</span><span>Lets you reply first while competitors are days behind</span></li>
+            </ul>
+          </div>
+
+          <div class="pt-5 border-t border-hairlineDark space-y-3">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <a href="https://github.com/andrew4522-cr/snowflake-intent-radar" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-alabaster text-obsidian hover:bg-white text-xs font-bold transition-colors">
+                <span>GitHub (Free €0)</span><span>↗</span>
+              </a>
+              <button onclick="window.__copyClone('snowflake-intent-radar')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-hairlineDark hover:border-emeraldFree text-mutedDark hover:text-alabaster font-mono text-[11px] font-semibold transition-colors">
+                <span>Copy git clone</span>
+              </button>
+              <span class="font-mono text-[11px] text-mutedDark">Replaces €300+/mo in social listening</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-2.5">
+              <button data-stack-tool="radar" onclick="window.__toggleToolInStack('radar')" class="tool-stack-btn flex-1 sm:flex-none px-4 py-2.5 rounded-full border border-hairlineDark bg-obsidian3 hover:border-emeraldFree text-alabaster text-xs font-bold transition-colors">
+                + Add to Free Stack
+              </button>
+              <button onclick="window.__openAutoPopup({ source: 'Snowflake Intent Radar', preselect: ['radar'], goal: 'I want 24/7 automated LinkedIn and X buyer alerts scored 0–100 using Snowflake Intent Radar.' })" class="flex-1 sm:flex-none px-4 py-2.5 rounded-full bg-vermilion hover:bg-vermilion/90 text-alabaster text-xs font-bold transition-colors">
+                Automate This For Me ⚡
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- TOOL 4: PStack Telemetry -->
+        <article class="rounded-3xl border border-hairlineDark bg-obsidian2 p-6 sm:p-8 flex flex-col justify-between gap-6 hover:border-alabaster/30 transition-all">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <span class="px-3 py-1 rounded-full bg-emeraldFree/15 border border-emeraldFree/30 text-emeraldFree font-mono text-[11px] font-bold">
+                CREATED BY ME • FREE (€0) • AI SAFETY NET
+              </span>
+              <div class="flex items-center gap-2">
+                <span data-gh-stars="pstack-telemetry" class="hidden px-2 py-0.5 rounded-full bg-obsidian3 border border-hairlineDark font-mono text-[11px] text-alabaster"></span>
+                <span class="font-mono text-xs text-mutedDark">04 / 04</span>
+              </div>
+            </div>
+
+            <h3 class="font-display text-2xl sm:text-3xl font-bold text-alabaster">PStack Telemetry</h3>
+            <p class="mt-2 font-serif italic text-xl sm:text-2xl text-vermilion leading-snug">
+              Never Let a Broken AI Workflow Embarrass Your Brand Again
+            </p>
+
+            <p class="mt-4 text-sm text-alabaster/80 leading-relaxed">
+              A safety net and black-box flight recorder I created for automated AI workflows. It logs every decision an AI makes in plain English so you can review it later, automatically catches and fixes broken templates or bad email addresses before anything goes out, and runs daily self-checks so the same mistake never happens twice.
+            </p>
+
+            <ul class="mt-4 space-y-2 text-xs text-mutedDark">
+              <li class="flex items-start gap-2"><span class="text-emeraldFree font-bold">✓</span><span>Logs every AI decision in plain English for effortless review</span></li>
+              <li class="flex items-start gap-2"><span class="text-emeraldFree font-bold">✓</span><span>Auto-catches &amp; repairs broken templates or bad emails pre-send</span></li>
+              <li class="flex items-start gap-2"><span class="text-emeraldFree font-bold">✓</span><span>Runs daily self-checks so the same error never happens twice</span></li>
+            </ul>
+          </div>
+
+          <div class="pt-5 border-t border-hairlineDark space-y-3">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <a href="https://github.com/andrew4522-cr/pstack-telemetry" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-alabaster text-obsidian hover:bg-white text-xs font-bold transition-colors">
+                <span>GitHub (Free €0)</span><span>↗</span>
+              </a>
+              <button onclick="window.__copyClone('pstack-telemetry')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-hairlineDark hover:border-emeraldFree text-mutedDark hover:text-alabaster font-mono text-[11px] font-semibold transition-colors">
+                <span>Copy git clone</span>
+              </button>
+              <span class="font-mono text-[11px] text-mutedDark">Replaces €200+/mo in AI monitoring</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-2.5">
+              <button data-stack-tool="pstack" onclick="window.__toggleToolInStack('pstack')" class="tool-stack-btn flex-1 sm:flex-none px-4 py-2.5 rounded-full border border-hairlineDark bg-obsidian3 hover:border-emeraldFree text-alabaster text-xs font-bold transition-colors">
+                + Add to Free Stack
+              </button>
+              <button onclick="window.__openAutoPopup({ source: 'PStack Telemetry', preselect: ['pstack'], goal: 'I want PStack Telemetry wired into my AI workflows for plain-English logging and automatic error blocking.' })" class="flex-1 sm:flex-none px-4 py-2.5 rounded-full bg-vermilion hover:bg-vermilion/90 text-alabaster text-xs font-bold transition-colors">
+                Automate This For Me ⚡
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================================================================== -->
+  <!-- 4. INSTANT FREE PROBLEM SOLVER                                      -->
+  <!-- =================================================================== -->
+  <section id="solve" class="bg-alabaster text-obsidian grid-alabaster py-16 sm:py-24 border-b border-hairline">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-8">
+        <div class="font-mono text-xs font-bold uppercase tracking-widest text-emeraldFree mb-2">100% FREE (€0) • INSTANT DIAGNOSTIC</div>
+        <h2 class="font-serif text-4xl sm:text-6xl leading-[1.0] text-obsidian">
+          What's holding your growth <span class="italic text-vermilion">back right now?</span>
+        </h2>
+        <p class="mt-3 text-sm sm:text-base text-muted">
+          Type your frustration in plain English—or click a common headache below. I'll build your 100% free action plan using my 4 AI tools and 220 playbooks.
+        </p>
+      </div>
+
+      <!-- Diagnostic Input Bar -->
+      <div class="rounded-2xl border border-hairline bg-white p-2 flex flex-col sm:flex-row gap-2 max-w-4xl shadow-sm focus-within:border-obsidian transition-colors">
+        <input
+          id="problemInput"
+          type="text"
+          aria-label="Describe your growth bottleneck"
+          placeholder="e.g., nobody replies to my cold emails, my Meta ads stopped converting, launching next week..."
+          class="flex-1 bg-transparent px-4 py-3 text-sm sm:text-base text-obsidian placeholder-muted focus:outline-none"
+        />
+        <button id="solveProblemBtn" class="px-6 py-3 rounded-xl bg-obsidian hover:bg-vermilion text-alabaster font-bold text-sm transition-colors shrink-0">
+          Build My Free Plan →
+        </button>
+      </div>
+
+      <!-- 6 Quick-Select Symptom Chips -->
+      <div class="flex flex-wrap gap-2 mt-4 max-w-4xl">
+        <button class="symptom-chip px-3.5 py-2 rounded-full border border-hairline bg-white hover:border-obsidian text-xs font-semibold text-obsidian transition-colors" data-q="My cold outreach gets ignored">My cold outreach gets ignored</button>
+        <button class="symptom-chip px-3.5 py-2 rounded-full border border-hairline bg-white hover:border-obsidian text-xs font-semibold text-obsidian transition-colors" data-q="My Reels & TikToks flop in 3 seconds">My Reels &amp; TikToks flop in 3 seconds</button>
+        <button class="symptom-chip px-3.5 py-2 rounded-full border border-hairline bg-white hover:border-obsidian text-xs font-semibold text-obsidian transition-colors" data-q="My Meta ads are burning cash">My Meta ads are burning cash</button>
+        <button class="symptom-chip px-3.5 py-2 rounded-full border border-hairline bg-white hover:border-obsidian text-xs font-semibold text-obsidian transition-colors" data-q="I need hot B2B leads today">I need hot B2B leads today</button>
+        <button class="symptom-chip px-3.5 py-2 rounded-full border border-hairline bg-white hover:border-obsidian text-xs font-semibold text-obsidian transition-colors" data-q="My AI automations keep breaking">My AI automations keep breaking</button>
+        <button class="symptom-chip px-3.5 py-2 rounded-full border border-hairline bg-white hover:border-obsidian text-xs font-semibold text-obsidian transition-colors" data-q="I'm launching & need fast traction">I'm launching &amp; need fast traction</button>
+      </div>
+
+      <!-- Tailored Free Action Plan Output -->
+      <div id="solverResults" class="hidden mt-8 rounded-3xl border border-hairline bg-white p-6 sm:p-8 shadow-lg scroll-mt-24">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-hairline">
+          <div>
+            <div class="inline-flex items-center gap-2 font-mono text-[11px] font-bold uppercase text-emeraldFree">
+              <span>100% FREE ACTION PLAN (€0)</span>
+            </div>
+            <h3 id="solverHeading" class="font-display text-xl sm:text-2xl font-bold text-obsidian mt-1"></h3>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button id="solverLoadStackBtn" class="px-4 py-2.5 rounded-full bg-obsidian hover:bg-obsidian2 text-alabaster font-bold text-xs transition-colors">
+              + Load All Into My Free Stack
+            </button>
+            <button id="solverCopyPlanBtn" class="px-4 py-2.5 rounded-full border border-hairline hover:border-obsidian text-obsidian font-bold text-xs transition-colors">
+              Copy Free Action Plan
+            </button>
+          </div>
+        </div>
+
+        <!-- Matched Free AI Tools I Created -->
+        <div class="mt-6">
+          <div class="font-mono text-[11px] font-bold uppercase tracking-wider text-muted mb-3">Free AI Tools I Created That Fix This Directly</div>
+          <div id="solverToolsRow" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </div>
+
+        <!-- Matched Free Playbooks -->
+        <div class="mt-6">
+          <div class="font-mono text-[11px] font-bold uppercase tracking-wider text-muted mb-3">Top Matching Free Playbooks</div>
+          <div id="solverPlaybooksGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+        </div>
+
+        <!-- High-Converting Automation Banner -->
+        <div class="mt-7 p-5 sm:p-6 rounded-2xl bg-obsidian text-alabaster flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <div class="font-mono text-[11px] font-bold uppercase text-vermilion">Skip the Manual Setup</div>
+            <div class="font-display text-lg font-bold mt-0.5">Want me to wire this exact plan into an automated system for you?</div>
+          </div>
+          <button id="solverAutomateBtn" class="px-5 py-3 rounded-full bg-vermilion hover:bg-vermilion/90 text-alabaster font-bold text-xs transition-colors shrink-0">
+            Automate This Plan For Me ⚡
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================================================================== -->
+  <!-- 5. ALL 220 FREE READY-TO-RUN PLAYBOOKS                              -->
+  <!-- =================================================================== -->
+  <section id="playbooks" class="bg-alabaster text-obsidian py-16 sm:py-24 border-b border-hairline">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Header -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+        <div>
+          <div class="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-widest text-emeraldFree mb-2">
+            <span>ALL 220 PLAYBOOKS • 100% FREE (€0)</span>
+          </div>
+          <h2 class="font-serif text-4xl sm:text-6xl leading-[1.0] text-obsidian">
+            220 Free Ready-to-Run <span class="italic text-vermilion">Growth Playbooks.</span>
+          </h2>
+        </div>
+        <p class="text-sm sm:text-base text-muted max-w-md">
+          Click any playbook to open the plain-English action guide, 3-step execution checklist, and personalized copy-paste AI prompt—100% free (€0).
+        </p>
+      </div>
+
+      <!-- 6 Goal Quick-Filters -->
+      <div class="flex flex-wrap items-center gap-2 mb-5" id="goalFilters">
+        <button data-goal="ALL" class="goal-chip px-4 py-2 rounded-full text-xs font-bold bg-obsidian text-alabaster transition-colors">All Goals</button>
+        <button data-goal="LEADS" class="goal-chip px-4 py-2 rounded-full text-xs font-bold bg-white border border-hairline text-obsidian hover:border-obsidian transition-colors">Get Leads</button>
+        <button data-goal="ADS" class="goal-chip px-4 py-2 rounded-full text-xs font-bold bg-white border border-hairline text-obsidian hover:border-obsidian transition-colors">Fix Ads</button>
+        <button data-goal="VIRAL" class="goal-chip px-4 py-2 rounded-full text-xs font-bold bg-white border border-hairline text-obsidian hover:border-obsidian transition-colors">Go Viral</button>
+        <button data-goal="SALES" class="goal-chip px-4 py-2 rounded-full text-xs font-bold bg-white border border-hairline text-obsidian hover:border-obsidian transition-colors">Boost Sales</button>
+        <button data-goal="LAUNCH" class="goal-chip px-4 py-2 rounded-full text-xs font-bold bg-white border border-hairline text-obsidian hover:border-obsidian transition-colors">Launch Fast</button>
+        <button data-goal="TIME" class="goal-chip px-4 py-2 rounded-full text-xs font-bold bg-white border border-hairline text-obsidian hover:border-obsidian transition-colors">Save Time</button>
+      </div>
+
+      <!-- Live Search + 12 Category Tabs -->
+      <div class="rounded-2xl border border-hairline bg-white p-4 sm:p-5 mb-6 space-y-4 shadow-sm">
+        <div class="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center">
+          <input
+            id="librarySearch"
+            type="text"
+            aria-label="Search all 220 free playbooks"
+            placeholder="Search all 220 free playbooks by problem, channel, or outcome..."
+            class="flex-1 rounded-xl border border-hairline bg-alabaster px-4 py-2.5 text-sm text-obsidian placeholder-muted focus:outline-none focus:border-obsidian"
+          />
+          <div class="flex items-center justify-between sm:justify-end gap-3 shrink-0">
+            <div class="font-mono text-xs font-semibold text-muted" id="libraryCountLabel">Showing 24 of 220 free playbooks</div>
+            <button id="resetFiltersBtn" class="hidden px-3 py-1.5 rounded-full border border-vermilion/40 text-vermilion hover:bg-vermilion hover:text-alabaster text-[11px] font-bold transition-colors">
+              Reset
+            </button>
+          </div>
+        </div>
+        <div id="categoryTabs" class="flex flex-wrap gap-1.5 pt-3 border-t border-hairline"></div>
+      </div>
+
+      <!-- Playbooks Grid -->
+      <div id="playbooksGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+      <!-- Pagination Controls -->
+      <div id="paginationBar" class="mt-8 flex flex-wrap items-center justify-center gap-3">
+        <button id="showMoreBtn" class="px-6 py-3 rounded-full bg-obsidian hover:bg-vermilion text-alabaster text-xs font-bold transition-colors">
+          Load More Free Playbooks
+        </button>
+        <button id="showAllBtn" class="px-6 py-3 rounded-full border border-hairline bg-white hover:border-obsidian text-obsidian text-xs font-bold transition-colors">
+          Show All Matching
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================================================================== -->
+  <!-- 6. YOUR FREE GROWTH STACK & EURO (€) SAVINGS CALCULATOR             -->
+  <!-- =================================================================== -->
+  <section id="stack" class="bg-obsidian text-alabaster grid-obsidian py-16 sm:py-24 border-b border-hairlineDark">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-10">
+        <div class="font-mono text-xs font-bold uppercase tracking-widest text-emeraldFree mb-2">100% FREE (€0) • STACK BUILDER &amp; EURO CALCULATOR</div>
+        <h2 class="font-serif text-4xl sm:text-6xl leading-[1.0] text-alabaster">
+          Your Free Growth Stack &amp; <span class="italic text-vermilion">Euro (€) Savings.</span>
+        </h2>
+        <p class="mt-3 text-sm sm:text-base text-mutedDark">
+          Pick a 1-click free bundle on the left or add any tool and playbook from the page. Your stack saves automatically—download your Markdown Action Kit for €0, share it with your team, or let me automate the whole stack for you.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Left Side: 5 One-Click Free Outcome Bundles -->
+        <div class="lg:col-span-5 space-y-3">
+          <div class="font-mono text-[11px] font-bold uppercase tracking-wider text-mutedDark mb-2">5 One-Click Free Outcome Bundles</div>
+          <div id="bundleButtons" class="space-y-2.5"></div>
+        </div>
+
+        <!-- Right Side: Live Stack Panel & Euro Savings Calculator -->
+        <div class="lg:col-span-7 rounded-3xl border border-hairlineDark bg-obsidian2 p-6 sm:p-8 space-y-6">
+          <!-- 3 Live Euro Counters -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="p-4 rounded-2xl bg-emeraldFree/10 border border-emeraldFree/30">
+              <div class="font-mono text-[10px] font-bold uppercase text-emeraldFree">Your Cost Here</div>
+              <div class="font-display text-3xl font-bold text-emeraldFree mt-1">€0</div>
+              <div class="text-[11px] text-alabaster/70">Forever Free</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-obsidian3 border border-hairlineDark">
+              <div class="font-mono text-[10px] font-bold uppercase text-mutedDark">Monthly Software Replaced</div>
+              <div id="calcMoneySaved" class="font-display text-3xl font-bold text-alabaster mt-1">€0/mo</div>
+              <div id="calcAnnualSaved" class="text-[11px] text-emeraldFree font-mono">€0/yr saved</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-obsidian3 border border-hairlineDark">
+              <div class="font-mono text-[10px] font-bold uppercase text-mutedDark">Hours Reclaimed / Week</div>
+              <div id="calcHoursSaved" class="font-display text-3xl font-bold text-vermilion mt-1">0 hrs/wk</div>
+              <div class="text-[11px] text-mutedDark">Back on your calendar</div>
+            </div>
+          </div>
+
+          <!-- Selected Items List -->
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-mutedDark">Selected Free Tools &amp; Playbooks</span>
+              <div class="flex items-center gap-3">
+                <button id="shareStackBtn" class="text-xs font-semibold text-emeraldFree hover:underline transition-colors">Share Stack Link</button>
+                <button id="clearStackBtn" class="text-xs font-semibold text-mutedDark hover:text-vermilion transition-colors">Clear Stack</button>
+              </div>
+            </div>
+            <div id="activeStackList" class="space-y-2 max-h-[300px] overflow-y-auto pr-1"></div>
+          </div>
+
+          <!-- Dual Action Buttons -->
+          <div class="pt-4 border-t border-hairlineDark flex flex-col sm:flex-row gap-3">
+            <button id="exportKitBtn" class="flex-1 py-3.5 px-5 rounded-full bg-alabaster hover:bg-white text-obsidian font-bold text-xs transition-colors">
+              Download My Free Action Kit (.md)
+            </button>
+            <button id="automateStackBtn" class="flex-1 py-3.5 px-5 rounded-full bg-vermilion hover:bg-vermilion/90 text-alabaster font-bold text-xs transition-colors">
+              Skip the DIY — Automate My Entire Stack ⚡
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================================================================== -->
+  <!-- 7. CLEAN FOOTER                                                     -->
+  <!-- =================================================================== -->
+  <footer class="bg-obsidian text-alabaster py-14 pb-24 sm:pb-16">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 pb-10 border-b border-hairlineDark">
+        <div class="lg:col-span-5 space-y-3">
+          <div class="flex items-center gap-2.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-emeraldFree"></span>
+            <span class="font-display font-bold text-xl tracking-tight">OUTPERFORM</span>
+            <span class="px-2 py-0.5 rounded-full bg-emeraldFree/15 text-emeraldFree font-mono text-[10px] font-bold">100% FREE • €0</span>
+          </div>
+          <p class="text-sm text-mutedDark max-w-md leading-relaxed">
+            Everything on OUTPERFORM is 100% free (€0). All 4 flagship AI tools were created and open-sourced by <strong class="text-alabaster">Andrew Anderson</strong> so founders, marketers, and creators can grow without bloated software bills.
+          </p>
+          <div class="flex flex-wrap items-center gap-4 pt-1 text-xs font-semibold text-mutedDark">
+            <a href="https://github.com/andrew4522-cr" target="_blank" rel="noopener noreferrer" class="hover:text-alabaster transition-colors">GitHub ↗</a>
+            <a href="https://www.linkedin.com/in/digitalaa/" target="_blank" rel="noopener noreferrer" class="hover:text-alabaster transition-colors">LinkedIn ↗</a>
+            <a href="https://www.bridgingtheaigap.com" target="_blank" rel="noopener noreferrer" class="hover:text-alabaster transition-colors">BridgingTheAIGap.com ↗</a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6 text-sm">
+          <div>
+            <div class="font-mono text-xs font-bold uppercase tracking-widest text-emeraldFree mb-3">4 Free AI Tools I Created</div>
+            <ul class="space-y-2 text-mutedDark">
+              <li><a href="https://github.com/andrew4522-cr/outreach-prospector-mcp" target="_blank" rel="noopener noreferrer" class="hover:text-alabaster transition-colors">Outreach Prospector MCP (GitHub) ↗</a></li>
+              <li><a href="https://glama.ai/mcp/servers/andrew4522-cr/outreach-prospector-mcp" target="_blank" rel="noopener noreferrer" class="hover:text-alabaster transition-colors">Outreach Prospector MCP (Glama) ↗</a></li>
+              <li><a href="https://github.com/andrew4522-cr/instagram-tiktok-agent-skill" target="_blank" rel="noopener noreferrer" class="hover:text-alabaster transition-colors">Instagram &amp; TikTok Agent Skill ↗</a></li>
+              <li><a href="https://github.com/andrew4522-cr/snowflake-intent-radar" target="_blank" rel="noopener noreferrer" class="hover:text-alabaster transition-colors">Snowflake Intent Radar ↗</a></li>
+              <li><a href="https://github.com/andrew4522-cr/pstack-telemetry" target="_blank" rel="noopener noreferrer" class="hover:text-alabaster transition-colors">PStack Telemetry ↗</a></li>
+            </ul>
+          </div>
+          <div>
+            <div class="font-mono text-xs font-bold uppercase tracking-widest text-vermilion mb-3">Done-For-You Autopilot</div>
+            <p class="text-xs text-mutedDark leading-relaxed mb-3">
+              Love the free tools but don't want to spend weekends connecting APIs and babysitting workflows?
+            </p>
+            <button onclick="window.__openAutoPopup({ source: 'Footer Link' })" class="inline-flex items-center gap-1.5 text-xs font-bold text-vermilion hover:underline">
+              <span>Automate Any Service For Me ⚡</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-mutedDark">
+        <span>100% Free (€0) Forever • Created &amp; Open-Sourced by Andrew Anderson</span>
+        <span>Built for founders, marketers, creators &amp; agencies who ship.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =================================================================== -->
+  <!-- FLOATING MAGNETIC CONCIERGE PILL (BOTTOM-RIGHT)                     -->
+  <!-- =================================================================== -->
+  <button
+    id="floatingConciergeBtn"
+    onclick="window.__openAutoPopup({ source: 'Floating Concierge Pill' })"
+    class="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-40 inline-flex items-center gap-2 px-4 py-3 rounded-full bg-obsidian text-alabaster border border-vermilion/60 hover:bg-vermilion shadow-2xl transition-all group"
+  >
+    <span class="text-vermilion group-hover:text-alabaster text-sm">⚡</span>
+    <span class="text-xs font-bold tracking-tight">Want me to automate any of this?</span>
+  </button>
+
+  <!-- =================================================================== -->
+  <!-- SLIDE-OVER PLAYBOOK ACTION DRAWER                                   -->
+  <!-- =================================================================== -->
+  <div id="drawerBackdrop" class="fixed inset-0 bg-black/65 backdrop-blur-sm z-[70] hidden"></div>
+  <aside id="playbookDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" class="fixed top-0 right-0 h-full w-full max-w-2xl bg-alabaster text-obsidian border-l border-hairline z-[80] closed flex flex-col shadow-2xl">
+    <!-- Drawer Header -->
+    <div class="px-6 py-5 border-b border-hairline bg-white flex items-start justify-between gap-4">
+      <div>
+        <div class="flex flex-wrap items-center gap-2 font-mono text-[11px] font-bold uppercase">
+          <span id="drawerCategory" class="text-vermilion">Category</span>
+          <span class="text-muted">•</span>
+          <span class="px-2 py-0.5 rounded-full bg-emeraldFree/15 text-emeraldFree">100% FREE PLAYBOOK (€0)</span>
+        </div>
+        <h3 id="drawerTitle" class="font-serif text-3xl text-obsidian mt-1.5 leading-tight">Playbook Title</h3>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="drawerShareBtn" title="Copy direct link to this playbook" class="px-3 py-1.5 rounded-full border border-hairline hover:border-obsidian text-[11px] font-bold text-muted hover:text-obsidian transition-colors">
+          Copy Link
+        </button>
+        <button id="closeDrawerBtn" aria-label="Close playbook drawer" class="w-9 h-9 rounded-full border border-hairline hover:border-obsidian text-muted hover:text-obsidian flex items-center justify-center transition-colors">
+          ✕
+        </button>
+      </div>
+    </div>
+
+    <!-- Drawer Body -->
+    <div class="flex-1 overflow-y-auto p-6 space-y-5">
+      <!-- Problem & End Result -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+        <div class="p-4 rounded-2xl border border-hairline bg-white">
+          <div class="font-mono text-[10px] font-bold uppercase tracking-widest text-vermilion mb-1">The Problem This Fixes</div>
+          <p id="drawerProblem" class="text-sm text-obsidian leading-relaxed"></p>
+        </div>
+        <div class="p-4 rounded-2xl border border-emeraldFree/30 bg-emeraldFree/5">
+          <div class="font-mono text-[10px] font-bold uppercase tracking-widest text-emeraldFree mb-1">What You'll Get</div>
+          <p id="drawerResult" class="text-sm text-obsidian leading-relaxed"></p>
+        </div>
+      </div>
+
+      <!-- 3-Step Quick Execution Checklist -->
+      <div class="p-4 rounded-2xl border border-hairline bg-white">
+        <div class="font-mono text-[10px] font-bold uppercase tracking-widest text-muted mb-2.5">3-Step Quick Execution Checklist</div>
+        <ol id="drawerChecklist" class="space-y-2 text-xs text-obsidian"></ol>
+      </div>
+
+      <!-- Pairs Best With Free AI Tool I Created -->
+      <div class="p-4 rounded-2xl border border-hairline bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <div class="font-mono text-[10px] font-bold uppercase tracking-widest text-emeraldFree">Pairs Best With Free Tool I Created (€0)</div>
+          <div id="drawerPairsName" class="text-sm font-bold text-obsidian mt-0.5"></div>
+        </div>
+        <a id="drawerPairsLink" href="#my-tools" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-full bg-obsidian text-alabaster hover:bg-vermilion text-xs font-bold transition-colors text-center shrink-0">
+          Get Free on GitHub ↗
+        </a>
+      </div>
+
+      <!-- Quick Prompt Personalizer -->
+      <div class="p-4 rounded-2xl border border-hairline bg-white">
+        <label for="drawerBusinessContext" class="block font-mono text-[10px] font-bold uppercase tracking-widest text-obsidian mb-1.5">
+          Personalize Prompt (Optional — Saved Across All 220 Playbooks)
+        </label>
+        <input
+          id="drawerBusinessContext"
+          type="text"
+          placeholder="e.g., B2B SaaS helping EU e-commerce brands cut returns by 30%"
+          class="w-full rounded-xl border border-hairline bg-alabaster px-3.5 py-2 text-xs text-obsidian placeholder-muted focus:outline-none focus:border-obsidian"
+        />
+      </div>
+
+      <!-- Copy-Paste Ready AI Prompt -->
+      <div>
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <div class="font-mono text-xs font-bold uppercase tracking-wider text-obsidian">Copy-Paste Ready AI Prompt</div>
+          <button id="drawerCopyBtn" class="px-3.5 py-1.5 rounded-full bg-obsidian hover:bg-emeraldFree text-alabaster text-xs font-bold transition-colors">
+            Copy Prompt
+          </button>
+        </div>
+        <pre id="drawerPromptCode" class="p-4 rounded-2xl bg-obsidian text-alabaster font-mono text-xs leading-relaxed whitespace-pre-wrap overflow-x-auto"></pre>
+      </div>
+    </div>
+
+    <!-- Drawer Footer CTA Bar -->
+    <div class="px-6 py-4 border-t border-hairline bg-white flex flex-wrap items-center gap-2.5">
+      <button id="drawerAddStackBtn" class="flex-1 py-2.5 px-4 rounded-full border border-obsidian hover:bg-obsidian hover:text-alabaster text-obsidian font-bold text-xs transition-colors">
+        + Add to My Free Stack
+      </button>
+      <button id="drawerAutomateBtn" class="flex-1 py-2.5 px-4 rounded-full bg-vermilion hover:bg-vermilion/90 text-alabaster font-bold text-xs transition-colors">
+        Automate This Playbook For Me ⚡
+      </button>
+    </div>
+  </aside>
+
+  <!-- =================================================================== -->
+  <!-- 8. THE KILLER AUTOMATION POPUP HOOK (LUXURY 2-COLUMN MODAL)         -->
+  <!-- =================================================================== -->
+  <div id="autoPopupModal" role="dialog" aria-modal="true" aria-labelledby="autoPopupHeading" class="fixed inset-0 z-[95] hidden items-center justify-center p-3 sm:p-6 bg-black/75 backdrop-blur-md overflow-y-auto">
+    <div class="modal-pop relative w-full max-w-5xl rounded-3xl overflow-hidden shadow-2xl border border-hairlineDark bg-alabaster grid grid-cols-1 lg:grid-cols-12 my-auto">
+      <!-- Close Button -->
+      <button id="closeAutoPopupBtn" aria-label="Close popup" class="absolute top-4 right-4 z-20 w-9 h-9 rounded-full bg-white/90 lg:bg-alabaster2 hover:bg-obsidian hover:text-alabaster text-obsidian flex items-center justify-center font-bold text-sm transition-colors shadow">
+        ✕
+      </button>
+
+      <!-- LEFT PANEL: THE SIZZLE & PROOF (OBSIDIAN) -->
+      <div class="lg:col-span-5 bg-obsidian text-alabaster p-6 sm:p-8 flex flex-col justify-between gap-6">
+        <div>
+          <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emeraldFree/15 border border-emeraldFree/30 text-emeraldFree font-mono text-[10px] font-bold uppercase tracking-wider">
+            <span>EVERYTHING HERE IS FREE (€0) — AUTOMATION IS OPTIONAL</span>
+          </div>
+
+          <h3 id="autoPopupHeading" class="font-serif text-3xl sm:text-4xl leading-[1.04] text-alabaster mt-4">
+            Keep the tools free forever. Or let me build your <span class="italic text-vermilion">24/7 autopilot.</span>
+          </h3>
+
+          <p class="mt-3 text-xs sm:text-sm text-mutedDark leading-relaxed">
+            I created these 4 AI tools and 220 playbooks so anyone can win for €0. If you'd rather not spend weekends connecting APIs, writing prompts, and babysitting workflows—tell me what you want automated and I'll wire it directly into your business.
+          </p>
+
+          <ul class="mt-5 space-y-2.5 text-xs text-alabaster/90">
+            <li class="flex items-start gap-2.5">
+              <span class="text-vermilion font-bold">✦</span>
+              <span>Built directly by the creator of Outreach Prospector, Intent Radar, Video Agent &amp; PStack Telemetry</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="text-vermilion font-bold">✦</span>
+              <span>Zero bloat—runs quietly in the background with PStack safety guardrails</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="text-vermilion font-bold">✦</span>
+              <span>Free 10-minute custom automation blueprint sent to your inbox—zero obligation</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Dynamic Live Impact Preview Card (EUROS ONLY!) -->
+        <div class="p-4 sm:p-5 rounded-2xl bg-obsidian2 border border-hairlineDark space-y-3">
+          <div class="font-mono text-[10px] font-bold uppercase tracking-widest text-emeraldFree">Live Impact Preview (Selected Services)</div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <div class="text-[11px] text-mutedDark">Estimated Time Saved</div>
+              <div id="popupTimeSaved" class="font-display text-xl sm:text-2xl font-bold text-alabaster mt-0.5">6–10 hrs / wk</div>
+            </div>
+            <div>
+              <div class="text-[11px] text-mutedDark">Software Replaced</div>
+              <div id="popupEuroSaved" class="font-display text-xl sm:text-2xl font-bold text-vermilion mt-0.5">€500+ / mo</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT PANEL: INTERACTIVE "PICK WHAT YOU WANT AUTOMATED" FORM (ALABASTER) -->
+      <div class="lg:col-span-7 bg-alabaster text-obsidian p-6 sm:p-8 max-h-[82vh] overflow-y-auto">
+        <!-- Form View -->
+        <form id="autoPopupForm" class="space-y-4">
+          <div>
+            <div class="font-mono text-[10px] font-bold uppercase tracking-widest text-vermilion">Step 1 — Pick What You Want Automated</div>
+            <div id="popupServiceCards" class="mt-2.5 space-y-2"></div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+            <div>
+              <label for="popupName" class="block text-xs font-bold text-obsidian mb-1">Your Name *</label>
+              <input id="popupName" type="text" required placeholder="Alex Morgan" class="w-full rounded-xl border border-hairline bg-white px-3.5 py-2.5 text-xs text-obsidian focus:outline-none focus:border-obsidian" />
+            </div>
+            <div>
+              <label for="popupEmail" class="block text-xs font-bold text-obsidian mb-1">Work Email *</label>
+              <input id="popupEmail" type="email" required placeholder="alex@company.com" class="w-full rounded-xl border border-hairline bg-white px-3.5 py-2.5 text-xs text-obsidian focus:outline-none focus:border-obsidian" />
+            </div>
+          </div>
+
+          <div>
+            <label for="popupUrl" class="block text-xs font-bold text-obsidian mb-1">Website or LinkedIn (Optional)</label>
+            <input id="popupUrl" type="text" placeholder="https://yourcompany.com" class="w-full rounded-xl border border-hairline bg-white px-3.5 py-2.5 text-xs text-obsidian focus:outline-none focus:border-obsidian" />
+          </div>
+
+          <div>
+            <label for="popupGoal" class="block text-xs font-bold text-obsidian mb-1">What's your #1 goal right now?</label>
+            <textarea id="popupGoal" rows="2" placeholder="Tell me what you'd love off your plate first..." class="w-full rounded-xl border border-hairline bg-white px-3.5 py-2.5 text-xs text-obsidian focus:outline-none focus:border-obsidian"></textarea>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-obsidian mb-1.5">Timeline</label>
+            <div class="flex flex-wrap gap-2" id="popupTimelinePills">
+              <button type="button" data-time="This Week" class="timeline-pill px-3.5 py-1.5 rounded-full text-xs font-bold bg-obsidian text-alabaster">This Week</button>
+              <button type="button" data-time="This Month" class="timeline-pill px-3.5 py-1.5 rounded-full text-xs font-bold bg-white border border-hairline text-obsidian hover:border-obsidian">This Month</button>
+              <button type="button" data-time="Just Exploring" class="timeline-pill px-3.5 py-1.5 rounded-full text-xs font-bold bg-white border border-hairline text-obsidian hover:border-obsidian">Just Exploring</button>
+            </div>
+          </div>
+
+          <button type="submit" class="w-full py-3.5 px-6 rounded-full bg-vermilion hover:bg-vermilion/90 text-alabaster font-bold text-sm shadow-lg shadow-vermilion/20 transition-all">
+            Build My Free Automation Blueprint →
+          </button>
+          <p class="text-center text-[11px] text-muted">
+            Direct to Andrew Anderson • Usually replies within 24h • No pushy sales calls
+          </p>
+        </form>
+
+        <!-- Interactive Success State with 1-Click Direct Delivery -->
+        <div id="autoPopupSuccess" class="hidden space-y-4 py-2">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emeraldFree/15 text-emeraldFree font-mono text-xs font-bold">
+            <span>✓ CUSTOM BLUEPRINT BRIEF GENERATED</span>
+          </div>
+          <div>
+            <h4 class="font-serif text-3xl text-obsidian">Send it in 1 click to get your blueprint.</h4>
+            <p class="text-xs text-muted mt-1">
+              Hit <strong>Email This Brief</strong> below to open a pre-filled email straight to me (or DM me on LinkedIn with the copied brief). I'll send back your free 10-minute automation blueprint within 24 hours.
+            </p>
+          </div>
+
+          <pre id="popupSummaryPreview" class="p-4 rounded-2xl bg-obsidian text-alabaster font-mono text-xs leading-relaxed whitespace-pre-wrap overflow-x-auto max-h-56"></pre>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <a id="mailtoSummaryBtn" href="#" class="py-3 px-4 rounded-full bg-vermilion hover:bg-vermilion/90 text-alabaster font-bold text-xs text-center transition-colors">
+              Email This Brief Now →
+            </a>
+            <a id="linkedinSummaryBtn" href="https://www.linkedin.com/in/digitalaa/" target="_blank" rel="noopener noreferrer" class="py-3 px-4 rounded-full bg-obsidian hover:bg-obsidian2 text-alabaster font-bold text-xs text-center transition-colors">
+              Copy &amp; DM on LinkedIn ↗
+            </a>
+            <button id="copySummaryBtn" type="button" class="py-2.5 px-4 rounded-full border border-hairline bg-white hover:border-obsidian text-obsidian font-bold text-xs transition-colors">
+              Copy Request Summary
+            </button>
+            <button id="downloadBriefBtn" type="button" class="py-2.5 px-4 rounded-full border border-hairline bg-white hover:border-obsidian text-obsidian font-bold text-xs transition-colors">
+              Download Brief (.txt)
+            </button>
+          </div>
+
+          <button id="editBriefBtn" type="button" class="text-xs font-semibold text-muted hover:text-obsidian underline">
+            ← Edit my selections
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- 9. COMMAND PALETTE MODAL (⌘K / Ctrl+K)                              -->
+  <!-- =================================================================== -->
+  <div id="cmdModal" role="dialog" aria-modal="true" aria-label="Quick search" class="fixed inset-0 z-[90] hidden items-start justify-center pt-16 sm:pt-24 px-4 bg-black/70 backdrop-blur-sm">
+    <div class="w-full max-w-2xl rounded-2xl border border-hairlineDark bg-obsidian text-alabaster shadow-2xl overflow-hidden">
+      <div class="flex items-center px-4 border-b border-hairlineDark">
+        <span id="cmdKbdLabel" class="font-mono text-emeraldFree text-xs mr-3">⌘K</span>
+        <input id="cmdInput" type="text" placeholder="Search my 4 free AI tools or 220 free playbooks..." class="w-full py-4 bg-transparent text-alabaster placeholder-mutedDark text-sm focus:outline-none" />
+        <button id="closeCmdBtn" class="text-xs text-mutedDark hover:text-alabaster px-2 py-1 rounded border border-hairlineDark">ESC</button>
+      </div>
+      <div id="cmdResults" class="max-h-[420px] overflow-y-auto divide-y divide-hairlineDark"></div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" aria-live="polite" class="fixed bottom-20 right-4 sm:right-5 z-[100] flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- =================================================================== -->
+  <!-- COMPLETE APPLICATION ENGINE (220 PLAYBOOKS + POPUP + STACK)         -->
+  <!-- =================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEYS = {
+        stack: 'outperform_stack_v1',
+        context: 'outperform_biz_context_v1'
+      };
+      const CONTACT_EMAIL = 'hello@bridgingtheaigap.com';
+
+      // =====================================================================
+      // 1. THE 4 FREE AI TOOLS I CREATED
+      // =====================================================================
+      const TOOLS = {
+        prospector: {
+          id: 'prospector',
+          repo: 'outreach-prospector-mcp',
+          name: 'Outreach Prospector MCP',
+          short: 'Scans 6 job boards for hiring decision-makers & verified work emails',
+          github: 'https://github.com/andrew4522-cr/outreach-prospector-mcp',
+          glama: 'https://glama.ai/mcp/servers/andrew4522-cr/outreach-prospector-mcp',
+          euro: 500,
+          hours: 6,
+          tags: ['b2b', 'leads', 'sales', 'cold', 'email', 'outreach', 'linkedin', 'recruiting', 'clients', 'ignored']
+        },
+        video: {
+          id: 'video',
+          repo: 'instagram-tiktok-agent-skill',
+          name: 'Instagram & TikTok Agent Skill',
+          short: 'Grades video hooks against 21 viral formulas & builds 8-slide carousels',
+          github: 'https://github.com/andrew4522-cr/instagram-tiktok-agent-skill',
+          euro: 250,
+          hours: 5,
+          tags: ['video', 'tiktok', 'reels', 'instagram', 'views', 'viral', 'hooks', 'ugc', 'carousel', 'flop', '3']
+        },
+        radar: {
+          id: 'radar',
+          repo: 'snowflake-intent-radar',
+          name: 'Snowflake Intent Radar',
+          short: 'Decodes hidden URL timestamps to catch hot LinkedIn & X buyers in 24h',
+          github: 'https://github.com/andrew4522-cr/snowflake-intent-radar',
+          euro: 300,
+          hours: 4,
+          tags: ['leads', 'intent', 'twitter', 'x', 'linkedin', 'reply', 'b2b', 'hot', 'hiring', 'today']
+        },
+        pstack: {
+          id: 'pstack',
+          repo: 'pstack-telemetry',
+          name: 'PStack Telemetry',
+          short: 'Plain-English AI flight recorder, error blocker & daily self-checks',
+          github: 'https://github.com/andrew4522-cr/pstack-telemetry',
+          euro: 200,
+          hours: 3,
+          tags: ['automation', 'automations', 'breaking', 'email', 'safety', 'mistakes', 'ai', 'workflow', 'launch']
+        }
+      };
+
+      // =====================================================================
+      // 2. 12 CLEAN CATEGORIES (EXACT SUM = 220 PLAYBOOKS)
+      // =====================================================================
+      const CATEGORIES = [
+        { id: 'META', name: 'Meta Ads & Paid Social' },
+        { id: 'UGC', name: 'UGC & Creator Ads' },
+        { id: 'SHORT', name: 'Short-Form Video' },
+        { id: 'LAUNCH', name: 'Product Launches' },
+        { id: 'X', name: 'X / Twitter Growth' },
+        { id: 'EMAIL', name: 'Email & Retention' },
+        { id: 'CRO', name: 'Landing Pages & CRO' },
+        { id: 'SEARCH', name: 'Google, YouTube & TikTok Ads' },
+        { id: 'SEO', name: 'SEO & AI Search Discovery' },
+        { id: 'B2B', name: 'LinkedIn & B2B Leads' },
+        { id: 'MATH', name: 'Analytics, Margins & Profit' },
+        { id: 'BRAND', name: 'Brand, PR & Community' }
+      ];
+      const CAT_MAP = Object.fromEntries(CATEGORIES.map(c => [c.id, c]));
+
+      // =====================================================================
+      // 3. ALL 220 FREE PLAYBOOKS (ZERO PLACEHOLDERS, EURO-ONLY)
+      // Format: [id, cat, title, timeSaved, goals, fixes, result, toolId]
+      // =====================================================================
+      const RAW_PLAYBOOKS = [
+        // --- 1. META ADS & PAID SOCIAL (36) ---
+        ['m01','META','Spot Your True Winning Ads','2 hrs/wk','ADS,SALES','Guessing which ads actually drive profit','Clear list of top performers ready to scale safely','video'],
+        ['m02','META','Reverse-Engineer Any Winning Ad','1 hr/wk','ADS,VIRAL','Not knowing why a hit ad worked','Frame-by-frame blueprint you can replicate immediately','video'],
+        ['m03','META','Write 9 Scroll-Stopping Ad Hooks','2 hrs/wk','ADS,VIRAL','Viewers scrolling past in the first 2 seconds','9 fresh visual and verbal openers to test this week','video'],
+        ['m04','META','Full Ad Account Health Check','3 hrs/wk','ADS,TIME','Wasted budget hidden in messy ad sets','Simple 1-page fix list to stop leaking ad spend','pstack'],
+        ['m05','META','Spy on Competitors’ Profitable Ads','2 hrs/wk','ADS,LEADS','Launching ads blind without market proof','Breakdown of competitor ads running 30+ days profitably','radar'],
+        ['m06','META','Stop Paying for Dying Ads','2 hrs/wk','ADS,SALES','Ad performance quietly crashing from fatigue','Early-warning refresh plan before your CPA spikes','pstack'],
+        ['m07','META','Uncover Fresh Buying Angles','2 hrs/wk','ADS,SALES','Running out of new ideas for ad creatives','5 untapped customer pain points turned into ad concepts','video'],
+        ['m08','META','Design Offers People Can’t Ignore','2 hrs/wk','ADS,SALES','Having to slash prices just to get clicks','Value-packed bundles and guarantees that protect margin','pstack'],
+        ['m09','META','Write Punchy Mobile Ad Headlines','1 hr/wk','ADS,SALES','Headlines getting cut off on phone screens','12 crisp, high-click headlines sized for mobile feeds','video'],
+        ['m10','META','Static Image Ad Brief for Designers','2 hrs/wk','ADS,TIME','Designers delivering pretty ads that don’t convert','Clear visual hierarchy brief built for 3-second clarity','video'],
+        ['m11','META','Swipe-Worthy Carousel Ad Builder','2 hrs/wk','ADS,VIRAL','Flat carousel slides nobody swipes past card 1','5-card story arc that pulls buyers straight to checkout','video'],
+        ['m12','META','High-Converting Video Ad Script','3 hrs/wk','ADS,VIRAL','Rambling video ads that lose viewers early','Tight second-by-second script with visual cues and CTA','video'],
+        ['m13','META','Turn Customer Praise Into Cold Ads','2 hrs/wk','ADS,SALES','Polished brand claims that buyers don’t trust','Raw, believable testimonial ads that convert strangers','video'],
+        ['m14','META','Safe Before-and-After Transformation Ads','2 hrs/wk','ADS,SALES','Getting your ad account flagged for strict policies','Compliant transformation storytelling that still converts','pstack'],
+        ['m15','META','Founder-Led Story Ad Script','2 hrs/wk','ADS,LAUNCH','Faceless brand ads blending into the feed','Authentic founder origin ad that builds instant trust','video'],
+        ['m16','META','Warm Retargeting That Closes Sales','2 hrs/wk','ADS,SALES','Annoying site visitors with the same ad 10 times','Smart objection-crushing ads for people on the fence','pstack'],
+        ['m17','META','Seasonal & Holiday Ad Sprint','3 hrs/wk','ADS,LAUNCH','Scrambling last minute when ad costs skyrocket','3-phase promo calendar to lock in profitable holiday sales','pstack'],
+        ['m18','META','Weekly Ad Testing Game Plan','2 hrs/wk','ADS,TIME','Random ad tests that burn cash without answers','Structured weekly test plan with clear win/kill rules','pstack'],
+        ['m19','META','Clean Ad Naming System','1 hr/wk','ADS,TIME','Messy dashboards where you can’t tell what worked','Simple naming system so reporting takes 2 minutes','pstack'],
+        ['m20','META','Plain-English Ad Results Readout','2 hrs/wk','ADS,TIME','Staring at 20 metrics without knowing what to do','Clear diagnosis of whether your hook, copy, or page failed','pstack'],
+        ['m21','META','Scale Winners & Cut Losers Fast','2 hrs/wk','ADS,SALES','Scaling too fast and breaking ad performance','Step-by-step budget rules to grow spend profitably','pstack'],
+        ['m22','META','Find Ready-to-Buy Audiences','2 hrs/wk','ADS,LEADS','Over-targeting tiny audiences that cost too much','Modern broad + creative targeting that finds real buyers','prospector'],
+        ['m23','META','Match Your Ad to Your Landing Page','2 hrs/wk','ADS,SALES','Paying for clicks that bounce in 3 seconds','Seamless message match from ad click to checkout','pstack'],
+        ['m24','META','Test Stronger Call-to-Action Buttons','1 hr/wk','ADS,SALES','Interested readers not clicking through','Low-friction CTA variations matched to buyer readiness','pstack'],
+        ['m25','META','Crush Top 5 Buyer Objections in Ads','2 hrs/wk','ADS,SALES','Shoppers hesitating over price, trust, or fit','Preemptive ads that answer doubts before they click','video'],
+        ['m26','META','Us-vs-Them Comparison Ad Builder','2 hrs/wk','ADS,SALES','Shoppers comparing you to cheaper alternatives','Clean visual comparison showing why you win easily','video'],
+        ['m27','META','Turn Ad Comments Into FAQ Ads','1 hr/wk','ADS,LEADS','Answering the same buyer questions over and over','Quick FAQ ads built directly from real buyer questions','video'],
+        ['m28','META','Turn 1 Winning Ad Into 5 Fresh Hits','3 hrs/wk','ADS,TIME','Having to reinvent the wheel every single week','5 fast variations that extend a winning ad for months','video'],
+        ['m29','META','Pre-Launch Ad Copy Safety Check','1 hr/wk','ADS,TIME','Launching ads with typos, broken links, or policy flags','2-minute final check before spending a single euro','pstack'],
+        ['m30','META','Executive Monthly Ad Report','2 hrs/wk','ADS,TIME','Clients or bosses confused by raw ad spreadsheets','Crisp 1-page summary of profit, wins, and next steps','pstack'],
+        ['m31','META','Ad Account Scaling Blueprint','3 hrs/wk','ADS,SALES','Hitting a ceiling when trying to double ad spend','Clean two-campaign structure built for smooth scaling','pstack'],
+        ['m32','META','Compliance & Safe Copy Shield','1 hr/wk','ADS,TIME','Unexpected ad rejections halting your sales','Policy-safe rewrites that keep your persuasion punchy','pstack'],
+        ['m33','META','Advantage+ Creative Diversity Plan','2 hrs/wk','ADS,VIRAL','All your ads looking identical and fatiguing fast','Balanced weekly mix of video, static, and creator styles','video'],
+        ['m34','META','High-Ticket Lead Form Flow','2 hrs/wk','ADS,LEADS','Cheap leads that never pick up the phone','Qualifying lead-form questions that attract real buyers','prospector'],
+        ['m35','META','Win-Back Paid Retargeting','2 hrs/wk','ADS,SALES','Past customers forgetting to reorder','Low-cost reminder ads that bring repeat buyers back','pstack'],
+        ['m36','META','Creative Thumb-Stop Diagnostic','2 hrs/wk','ADS,VIRAL','High impressions with painfully low click-through rates','Fix the opening 2-second frame to double ad clicks','video'],
+
+        // --- 2. UGC & CREATOR ADS (28) ---
+        ['u01','UGC','Find Creators Who Actually Sell','2 hrs/wk','VIRAL,ADS','Paying creators who make stiff, awkward videos','Simple 5-point checklist to spot natural on-camera talent','video'],
+        ['u02','UGC','Natural Creator Script Writer','2 hrs/wk','VIRAL,ADS','Scripts that sound like cheesy TV commercials','Conversational creator scripts with visual directions','video'],
+        ['u03','UGC','One-Page Creator Brief','1 hr/wk','TIME,VIRAL','Creators sending back unusable videos needing reshoots','Clear brief covering lighting, framing, and key points','video'],
+        ['u04','UGC','Proven Creator Hook Bank','1 hr/wk','VIRAL,ADS','Every creator opening with "Hey guys!"','20 fresh visual and verbal openers that stop the scroll','video'],
+        ['u05','UGC','High-Retention Unboxing Script','2 hrs/wk','VIRAL,SALES','Slow package openings that lose viewers in 2 seconds','Fast, tactile unboxing script starting mid-action','video'],
+        ['u06','UGC','Day-in-the-Life Product Integration','2 hrs/wk','VIRAL,ADS','Forced product plugs that feel like obvious ads','Seamless lifestyle storytelling viewers watch to the end','video'],
+        ['u07','UGC','Relatable Problem-Solution Video','2 hrs/wk','ADS,SALES','Generic claims that don’t spark urgency','Visceral everyday frustration paired with an instant fix','video'],
+        ['u08','UGC','Genuine First-Reaction Script','2 hrs/wk','VIRAL,SALES','Fake over-the-top reactions that kill credibility','Authentic blind-test and honest reaction frameworks','video'],
+        ['u09','UGC','Green-Screen Receipt Video','1 hr/wk','VIRAL,LEADS','Talking-head clips with nothing visual to look at','Creator commentary over real reviews, studies, or threads','video'],
+        ['u10','UGC','TikTok Shop Impulse-Buy Script','2 hrs/wk','SALES,VIRAL','Views that don’t turn into orange-cart clicks','30-second demo script built to drive instant shop orders','video'],
+        ['u11','UGC','Documentary Customer Testimonial','2 hrs/wk','SALES,ADS','Boring 5-star quotes nobody believes','Specific before-and-after customer story with real numbers','video'],
+        ['u12','UGC','Morning & Night Routine Video','2 hrs/wk','VIRAL,SALES','Products looking complicated to use','Effortless habit-stacking routine that sparks desire','video'],
+        ['u13','UGC','Side-by-Side Comparison Video','2 hrs/wk','SALES,ADS','Buyers unsure why you’re better than the old way','Live visual proof showing your speed or quality edge','video'],
+        ['u14','UGC','Myth-Busting Authority Video','2 hrs/wk','VIRAL,LEADS','Blending in with safe, boring advice','Bold contrarian opener backed by instant visual proof','video'],
+        ['u15','UGC','Street-Style Interview Format','3 hrs/wk','VIRAL,LAUNCH','Low shareability on standard studio videos','High-energy vox-pop questions that spark viral comments','video'],
+        ['u16','UGC','Creator Outreach That Gets Replies','2 hrs/wk','LEADS,TIME','Top creators ignoring your generic mass DMs','3-line personalized pitch with a 35%+ reply rate','prospector'],
+        ['u17','UGC','Simple Usage Rights Agreement','1 hr/wk','TIME,ADS','Surprise licensing fees or takedown headaches','Plain-English checklist for paid ad rights and raw clips','pstack'],
+        ['u18','UGC','Visual Shot List for Creators','1 hr/wk','TIME,VIRAL','Receiving poorly lit or awkwardly cropped footage','Exact shot-by-shot guide with phone safe-zone tips','video'],
+        ['u19','UGC','Reusable B-Roll Clip Checklist','1 hr/wk','TIME,VIRAL','Running out of fresh visuals for new ad edits','15 must-have texture and action clips for endless remixes','video'],
+        ['u20','UGC','Search-Friendly Video Captions','1 hr/wk','VIRAL,LEADS','Silent scrollers skipping your video','Punchy on-screen captions plus searchable descriptions','video'],
+        ['u21','UGC','Turn 1 Shoot Into 12 Ad Variations','3 hrs/wk','TIME,ADS','Paying for a brand-new shoot every week','Modular hook + body + CTA plan to multiply every shoot','video'],
+        ['u22','UGC','Creator Video Quality Scorecard','1 hr/wk','TIME,ADS','Approving weak videos that flop in paid ads','Fast 10-point check for audio, pacing, and clarity','video'],
+        ['u23','UGC','Turn Video Frames Into Static Ads','1 hr/wk','TIME,ADS','Not having enough static image ads to test','Pull winning frames and add native comment overlays','video'],
+        ['u24','UGC','Simple Creator Production Tracker','1 hr/wk','TIME,VIRAL','Losing track of briefs, shipments, and live videos','Clean pipeline tracker from outreach to winning ad','pstack'],
+        ['u25','UGC','Whitelisting & Spark Ads Guide','2 hrs/wk','ADS,SALES','Brand-handle ads getting lower trust than creators','Step-by-step setup to run ads from a creator’s profile','video'],
+        ['u26','UGC','Pay-for-Performance Creator Deals','2 hrs/wk','SALES,TIME','Paying high upfront fees with zero sales guarantee','Hybrid base + commission offer creators love saying yes to','prospector'],
+        ['u27','UGC','3-Second Visual Pattern Library','1 hr/wk','VIRAL,ADS','Static opening frames that fail to grab attention','15 movement and framing tricks for instant thumb-stops','video'],
+        ['u28','UGC','Batch-Filming Production Day','3 hrs/wk','TIME,VIRAL','Spending all week stressed about filming one clip','Half-day filming schedule that yields a full month of clips','video'],
+
+        // --- 3. SHORT-FORM VIDEO (34) ---
+        ['s01','SHORT','Find Viral Outlier Videos Fast','2 hrs/wk','VIRAL,TIME','Guessing what topics the algorithm wants right now','Spot videos getting 5x normal views and decode why','video'],
+        ['s02','SHORT','Remake Winning Formats Ethically','2 hrs/wk','VIRAL,TIME','Copying trends blindly and looking unoriginal','Borrow the proven pacing structure with your own angle','video'],
+        ['s03','SHORT','Balanced Weekly Content Calendar','2 hrs/wk','TIME,VIRAL','Posting randomly with no growth momentum','70% reach, 20% trust, 10% sales weekly schedule','video'],
+        ['s04','SHORT','3-Layer Viral Hook Writer','2 hrs/wk','VIRAL,LEADS','Videos dying at 200 views in the first 3 seconds','Synced spoken line, on-screen text, and visual action','video'],
+        ['s05','SHORT','Catch Rising Trends Early','2 hrs/wk','VIRAL,LAUNCH','Jumping on trends two weeks after they died','Rapid-response filter to ride fresh cultural waves','video'],
+        ['s06','SHORT','Commercial-Safe Trending Sounds','1 hr/wk','VIRAL,TIME','Getting muted or losing reach on business accounts','Find rising audio tracks safe for brand profiles','video'],
+        ['s07','SHORT','Tight 45-Second Video Script','2 hrs/wk','VIRAL,SALES','Rambling scripts that cause viewers to swipe away','Zero-fluff script with a fresh payoff every 6 seconds','video'],
+        ['s08','SHORT','Second-by-Second Edit Pacing','2 hrs/wk','VIRAL,TIME','Flat, boring edits that lose attention mid-video','Visual reset map for cuts, zooms, and text overlays','video'],
+        ['s09','SHORT','Social SEO Caption Writer','1 hr/wk','VIRAL,LEADS','Missing free discovery from TikTok & IG search','Keyword-rich captions that rank in in-app search','video'],
+        ['s10','SHORT','High-Craft Faceless Video Ideas','2 hrs/wk','VIRAL,TIME','Wanting to grow without being on camera every day','10 engaging screen-demo, POV, and kinetic text formats','video'],
+        ['s11','SHORT','Upgrade Your Talking-Head Videos','2 hrs/wk','VIRAL,LEADS','Stiff desk videos that feel like a lecture','Movement, prop, and framing tweaks for instant energy','video'],
+        ['s12','SHORT','Rewatchable Text-Led Reels','1 hr/wk','VIRAL,TIME','Low save rates and short watch times','7-second aesthetic loops engineered for saves and replays','video'],
+        ['s13','SHORT','Bingeable Video Series Ideas','2 hrs/wk','VIRAL,LEADS','One-off viewers who never hit follow','Episodic "Part 1 of 30" franchises that build fans','video'],
+        ['s14','SHORT','Turn Buyer Comments Into Videos','1 hr/wk','LEADS,VIRAL','Running out of fresh daily video ideas','Sticker-reply videos that answer objections and win leads','video'],
+        ['s15','SHORT','High-Value Duet & Stitch Plays','2 hrs/wk','VIRAL,LEADS','Growing slowly from a brand-new account','Piggyback on viral niche clips with smart expert takes','video'],
+        ['s16','SHORT','8-Slide Instagram Carousel Builder','2 hrs/wk','VIRAL,LEADS','Reels getting views but low saves and shares','Swipeable editorial decks built for massive save rates','video'],
+        ['s17','SHORT','Repurpose TikToks to IG Reels','1 hr/wk','TIME,VIRAL','Watermarked reposts getting throttled on Instagram','Clean cross-posting workflow with IG-native captions','video'],
+        ['s18','SHORT','Repurpose Clips to YouTube Shorts','1 hr/wk','TIME,VIRAL','Leaving free YouTube discovery on the table','Tighten pacing and bridge viewers to your main offer','video'],
+        ['s19','SHORT','Find Your Best Posting Times','1 hr/wk','TIME,VIRAL','Posting when your audience is asleep','Use your own first-hour data to lock peak slots','video'],
+        ['s20','SHORT','3-Second Profile Conversion Audit','2 hrs/wk','LEADS,VIRAL','Getting views but zero new followers or clicks','Fix your grid, bio, and link so visitors convert','video'],
+        ['s21','SHORT','High-Converting Social Bio Writer','1 hr/wk','LEADS,SALES','Vague bios that don’t explain what you do','Clear 80-character bio with proof and a direct CTA','video'],
+        ['s22','SHORT','Strategic 3-Pinned-Post Funnel','2 hrs/wk','LEADS,SALES','Pinning random old videos at the top of your page','Pin your story, best proof, and main offer in order','video'],
+        ['s23','SHORT','Comment Replies That Boost Reach','1 hr/wk','VIRAL,LEADS','Polite one-word replies that kill momentum','Witty question-ending replies that double thread depth','video'],
+        ['s24','SHORT','Creator Collab Growth Ideas','2 hrs/wk','VIRAL,LEADS','Stuck in front of the same small audience','Co-created episodes using native Collab tags for 2x reach','prospector'],
+        ['s25','SHORT','High-Converting Live Stream Plan','3 hrs/wk','SALES,VIRAL','Awkward live streams with no clear structure','45-minute run-of-show with Q&A and live offer drops','video'],
+        ['s26','SHORT','Simple Video Analytics Readout','2 hrs/wk','TIME,VIRAL','Only looking at total views and missing the real fix','Pinpoint exact drop-off seconds and share-rate winners','video'],
+        ['s27','SHORT','Double Down on Breakout Hits','2 hrs/wk','VIRAL,TIME','Having a viral hit and not knowing what to post next','Spin every winner into 5 follow-ups, carousels, and ads','video'],
+        ['s28','SHORT','Prune Underperforming Formats','1 hr/wk','TIME,VIRAL','Wasting hours filming styles your audience ignores','Cut bottom 20% formats so your average views climb','video'],
+        ['s29','SHORT','30-Day Short-Form Growth Sprint','3 hrs/wk','VIRAL,TIME','Inconsistent posting that stalls channel growth','4-week roadmap from testing hooks to driving sales','video'],
+        ['s30','SHORT','Unmistakable Brand Voice Guide','2 hrs/wk','VIRAL,LAUNCH','Sounding like every other generic account','Clear tone rules and signature phrases viewers recognize','video'],
+        ['s31','SHORT','Retention Curve Drop-Off Fixer','2 hrs/wk','VIRAL,TIME','Viewers leaving at the 4-second or 12-second mark','Diagnose dead zones and rewrite pacing to hold attention','video'],
+        ['s32','SHORT','Cover Frame & 3-Second Match','1 hr/wk','VIRAL,ADS','Misleading covers causing instant swipe-aways','Align cover visual and opening frame for instant trust','video'],
+        ['s33','SHORT','Comment-to-DM Lead Trap','2 hrs/wk','LEADS,SALES','Views that never turn into email subscribers or sales','Set up "Comment [WORD]" triggers to send your freebie','pstack'],
+        ['s34','SHORT','Viral Loop Ending Formulas','1 hr/wk','VIRAL,TIME','Flat endings where viewers scroll immediately','Seamless end-to-start loops that push watch time over 100%','video'],
+
+        // --- 4. PRODUCT LAUNCHES (26) ---
+        ['l01','LAUNCH','Pick the Right Launch Playbook','2 hrs/wk','LAUNCH,TIME','Over-building hype for a small update or under-launching','Match your release size to the right launch effort','pstack'],
+        ['l02','LAUNCH','60-Second Flagship Launch Film','3 hrs/wk','LAUNCH,VIRAL','Boring feature walkthroughs nobody shares','Punchy story-driven launch video script with UI reveals','video'],
+        ['l03','LAUNCH','Flagship Launch Announcement Post','2 hrs/wk','LAUNCH,LEADS','Cluttered launch posts that bury the benefit','Crisp launch post with clear value, visual, and try link','radar'],
+        ['l04','LAUNCH','7-Day Pre-Launch Teaser Sequence','2 hrs/wk','LAUNCH,VIRAL','Launching to crickets because nobody knew it was coming','Curiosity-building sneak peeks that warm up your audience','video'],
+        ['l05','LAUNCH','High-Converting Waitlist Page','2 hrs/wk','LAUNCH,LEADS','Waitlist pages that convert under 10%','Sharp above-the-fold page with viral referral queue-jump','pstack'],
+        ['l06','LAUNCH','3-Part Launch Email Sequence','2 hrs/wk','LAUNCH,SALES','Sending one weak announcement email and stopping','Tease, Live Now, and Final Hours emails that drive orders','pstack'],
+        ['l07','LAUNCH','Product Hunt Top-3 Launch Kit','3 hrs/wk','LAUNCH,LEADS','Launching on Product Hunt and getting buried by noon','Tagline, gallery slides, maker comment, and 24h plan','radar'],
+        ['l08','LAUNCH','Authentic Show HN Post Writer','2 hrs/wk','LAUNCH,LEADS','Getting flagged on Hacker News for marketing fluff','Honest, technical Show HN post developers actually upvote','radar'],
+        ['l09','LAUNCH','120-Word Press Pitch Journalists Read','2 hrs/wk','LAUNCH,LEADS','Press releases going straight to the trash','Short, data-backed exclusive pitch reporters reply to','prospector'],
+        ['l10','LAUNCH','Founder Build-in-Public Thread','2 hrs/wk','LAUNCH,VIRAL','Cold corporate announcements with zero personality','8-post founder story showing the pain, journey, and demo','radar'],
+        ['l11','LAUNCH','10-Second Product Demo GIFs','2 hrs/wk','LAUNCH,SALES','Confusing screenshots that don’t show the magic','Crisp, zoomed-in GIF showing input-to-result in seconds','video'],
+        ['l12','LAUNCH','Atomic 15-Second Feature Clips','2 hrs/wk','LAUNCH,VIRAL','Cramming 10 features into one overwhelming video','5 standalone bite-sized clips tailored to each buyer type','video'],
+        ['l13','LAUNCH','Zero-Stress Launch Day Checklist','2 hrs/wk','LAUNCH,TIME','Broken checkout links or tracking errors on launch day','Complete pre-flight check for links, billing, and comms','pstack'],
+        ['l14','LAUNCH','Warm Supporter DM Mobilization','2 hrs/wk','LAUNCH,LEADS','Spammy mass DMs that annoy your network','Personal 1:1 outreach waves to friends and beta users','prospector'],
+        ['l15','LAUNCH','Launch Day Rapid-Reply Playbook','2 hrs/wk','LAUNCH,LEADS','Slow answers costing you signups on launch day','Pre-written answers for pricing, setup, and comparisons','radar'],
+        ['l16','LAUNCH','LinkedIn Executive Launch Post','2 hrs/wk','LAUNCH,LEADS','Copying X posts onto LinkedIn where they flop','Story-led LinkedIn launch post plus team share kit','prospector'],
+        ['l17','LAUNCH','Launch Day Warm Retargeting Ads','2 hrs/wk','LAUNCH,ADS','Losing 95% of launch-day visitors who didn’t buy yet','Instant retargeting ads that bring launch visitors back','pstack'],
+        ['l18','LAUNCH','Day 2–5 Momentum Content Plan','2 hrs/wk','LAUNCH,VIRAL','Traffic falling off a cliff 24 hours after launch','Follow-up posts using live stats, reactions, and FAQs','video'],
+        ['l19','LAUNCH','User-Friendly Monthly Changelog','1 hr/wk','LAUNCH,SALES','Boring technical release notes nobody reads','Scannable update posts that win back inactive users','pstack'],
+        ['l20','LAUNCH','Real-Time Customer Quote Cards','1 hr/wk','LAUNCH,SALES','Letting great launch-day praise get buried in feeds','Turn live posts and reviews into trust-building graphics','video'],
+        ['l21','LAUNCH','Launch Recap & Next-Step Report','2 hrs/wk','LAUNCH,TIME','Not knowing which launch channel actually drove sales','Clear post-launch breakdown plus public recap post','pstack'],
+        ['l22','LAUNCH','60-Day Relaunch Playbook','2 hrs/wk','LAUNCH,SALES','Treating a launch as a one-time event','Turn your next milestone or case study into a fresh spike','pstack'],
+        ['l23','LAUNCH','Pre-Launch Beta Seeding Plan','3 hrs/wk','LAUNCH,LEADS','Launching without testimonials or real user feedback','Recruit 25 beta users who become Day-1 evangelists','prospector'],
+        ['l24','LAUNCH','Partner & Affiliate Launch Kit','2 hrs/wk','LAUNCH,SALES','Trying to carry launch distribution all by yourself','Swipe copy and graphics so partners promote you easily','prospector'],
+        ['l25','LAUNCH','Launch Day War-Room Timeline','2 hrs/wk','LAUNCH,TIME','Chaos on launch morning with everyone asking what’s next','Hour-by-hour team schedule from 6 AM to midnight','pstack'],
+        ['l26','LAUNCH','Post-Launch Case Study Engine','3 hrs/wk','LAUNCH,SALES','Early wins disappearing without turning into proof','Turn your first 5 happy buyers into evergreen sales assets','prospector'],
+
+        // --- 5. X / TWITTER GROWTH (30) ---
+        ['x01','X','Write Bookmark-Worthy Viral Posts','1 hr/wk','VIRAL,LEADS','Posts getting 12 likes and zero profile clicks','Sharp, high-value insights people save and share','radar'],
+        ['x02','X','Deep-Dive Authority Thread Writer','3 hrs/wk','VIRAL,LEADS','Long threads people stop reading at post 2','7-to-12 post narrative with strong hooks and takeaways','radar'],
+        ['x03','X','High-Converting Self-Reply Plugs','1 hr/wk','LEADS,SALES','Putting links in main posts and getting reach killed','Natural follow-up replies that drive clicks and signups','radar'],
+        ['x04','X','6-Angle Opening Hook Tester','1 hr/wk','VIRAL,TIME','Great ideas hidden behind boring first lines','6 punchy opener variations to maximize scroll-stops','radar'],
+        ['x05','X','Smart Quote-Post Playbook','1 hr/wk','VIRAL,LEADS','Lazy "This!" quote posts that get ignored','Additive takes that borrow reach from big accounts','radar'],
+        ['x06','X','Credible Contrarian Hot Takes','2 hrs/wk','VIRAL,LEADS','Empty rage-bait that attracts trolls instead of buyers','Data-backed contrarian stances that spark smart debate','radar'],
+        ['x07','X','Fast Scannable Thread Builder','2 hrs/wk','VIRAL,TIME','Dense walls of text that exhaust mobile readers','Clean one-idea-per-post format with crisp pacing','radar'],
+        ['x08','X','Operator-Grade Listicle Posts','1 hr/wk','VIRAL,LEADS','Generic AI-sounding bullet lists','Specific, numbered takeaways packed with real examples','radar'],
+        ['x09','X','Viral Free Resource Drop','2 hrs/wk','LEADS,VIRAL','Giving away value without growing your email list','Template giveaway post paired with comment-to-DM capture','pstack'],
+        ['x10','X','15-Minute Daily Reply Strategy','2 hrs/wk','LEADS,VIRAL','Shouting into the void with a small account','Curated target list + witty replies that win profile visits','radar'],
+        ['x11','X','Profile Bio That Converts Visitors','1 hr/wk','LEADS,SALES','Profile visits not turning into follows or clicks','Credibility + clear promise + direct link bio formula','radar'],
+        ['x12','X','Evergreen Pinned Post Funnel','2 hrs/wk','LEADS,SALES','Pinning an outdated announcement from last year','Flagship pinned post combining story, proof, and offer','radar'],
+        ['x13','X','Peak Engagement Posting Windows','1 hr/wk','TIME,VIRAL','Posting when your target buyers are offline','3 daily slots synced to EU/US overlap and reply sprints','radar'],
+        ['x14','X','4-Pillar X Content System','2 hrs/wk','TIME,VIRAL','Staring at a blank screen wondering what to post','Repeatable mix of teardowns, stories, tips, and offers','radar'],
+        ['x15','X','Done-for-You Weekly X Schedule','2 hrs/wk','TIME,VIRAL','Posting in bursts then disappearing for two weeks','14 short posts, 2 threads, and 1 giveaway per week','radar'],
+        ['x16','X','Turn Blog Posts Into Native Threads','1 hr/wk','TIME,VIRAL','Dropping blog links that get zero impressions','Extract 1 native thread + 5 standalone posts per article','radar'],
+        ['x17','X','Repurpose Short Videos for X','1 hr/wk','TIME,VIRAL','Not using native video to stand out in text feeds','Trim 45-second clips with bold captions for X autoplay','video'],
+        ['x18','X','Native X Video Post Script','2 hrs/wk','VIRAL,LEADS','Low watch time on casual phone clips','Direct-to-camera value scripts sized for the X feed','video'],
+        ['x19','X','Lead-Qualifying Poll Ideas','1 hr/wk','LEADS,VIRAL','Polls that get votes but zero business value','Smart buyer-pain polls that open warm DM conversations','radar'],
+        ['x20','X','High-Attendance X Spaces Plan','3 hrs/wk','LEADS,LAUNCH','Hosting live audio rooms with only 4 listeners','Co-host guest strategy, run-of-show, and clip plan','radar'],
+        ['x21','X','Warm DM Scripts Without Pitch-Slapping','2 hrs/wk','LEADS,SALES','Cold DMs getting ignored or blocked immediately','3-step natural conversation starter that books calls','prospector'],
+        ['x22','X','Weekly X Growth Scorecard','1 hr/wk','TIME,VIRAL','Chasing vanity likes instead of real leads','Track bookmarks, profile clicks, and DMs per post','radar'],
+        ['x23','X','Reverse-Engineer Viral Niche Posts','2 hrs/wk','VIRAL,TIME','Wondering why competitors’ posts blow up','Turn winning posts into reusable fill-in-the-blank templates','radar'],
+        ['x24','X','Smart Paid Boost for Top Posts','2 hrs/wk','ADS,LEADS','Wasting ad money boosting unproven posts','Put small spend behind your top 5% organic winners','pstack'],
+        ['x25','X','Buyer-Quality Follower Check','2 hrs/wk','LEADS,TIME','Growing an audience of peers who never buy','Audit recent followers and steer topics toward real buyers','radar'],
+        ['x26','X','Sharp Operator Voice Guide','2 hrs/wk','VIRAL,LAUNCH','Sounding stiff, corporate, or robotic','Punchy, human writing rules that build instant authority','radar'],
+        ['x27','X','High-Intent Lead Hunting on X','2 hrs/wk','LEADS,SALES','Missing people publicly asking for your exact service','Spot buying-intent posts in real time and reply first','radar'],
+        ['x28','X','Auto-DM Lead Magnet Funnel','2 hrs/wk','LEADS,TIME','Manually DMing hundreds of people for a freebie','Automated comment-to-DM pipeline that captures emails','pstack'],
+        ['x29','X','Authority Case-Study Thread','2 hrs/wk','LEADS,SALES','Followers liking your tips but not hiring you','Step-by-step client win breakdown that drives inbound DMs','prospector'],
+        ['x30','X','Build-in-Public Growth Log','2 hrs/wk','VIRAL,LAUNCH','Feeling like you have nothing new to share','Turn daily lessons, revenue milestones, and fixes into fans','radar'],
+
+        // --- 6. EMAIL & RETENTION (30) ---
+        ['e01','EMAIL','High-Revenue Launch Email Kit','2 hrs/wk','LAUNCH,SALES','Weak launch emails that leave money on the table','4-email VIP, live, proof, and last-call sales sequence','pstack'],
+        ['e02','EMAIL','Win Back Lapsed Customers','2 hrs/wk','SALES,TIME','Past buyers drifting away and never ordering again','4-touch plain-text check-in and tailored return offer','pstack'],
+        ['e03','EMAIL','10 Mobile-Ready Subject Lines','1 hr/wk','SALES,TIME','Great emails sitting unread in crowded inboxes','Curiosity and clarity subject lines sized for phone screens','pstack'],
+        ['e04','EMAIL','5-Email Welcome Series That Sells','3 hrs/wk','SALES,LEADS','New subscribers getting a coupon and nothing else','Story, proof, objection-crusher, and offer sequence','pstack'],
+        ['e05','EMAIL','Abandoned Cart Recovery Flow','2 hrs/wk','SALES,TIME','70% of shoppers leaving items behind at checkout','3-step reminder, proof, and smart incentive recovery flow','pstack'],
+        ['e06','EMAIL','Browse Abandonment Nudges','2 hrs/wk','SALES,TIME','Window shoppers leaving without adding to cart','Helpful category guide and top-rated picks 2 hours later','pstack'],
+        ['e07','EMAIL','Post-Purchase Repeat-Order Flow','2 hrs/wk','SALES,TIME','One-time buyers who never come back for order #2','Thank-you, how-to guide, and timely cross-sell sequence','pstack'],
+        ['e08','EMAIL','Automated 5-Star Review Getter','2 hrs/wk','SALES,VIRAL','Asking for reviews too early or getting ignored','Post-delivery 1-click review ask with photo/video perk','pstack'],
+        ['e09','EMAIL','Customer Referral Email Play','2 hrs/wk','LEADS,SALES','Happy customers never telling their friends','Give-€20-Get-€20 ask triggered right after a 5-star review','pstack'],
+        ['e10','EMAIL','Editorial Newsletter Readers Love','3 hrs/wk','LEADS,SALES','Boring company updates people unsubscribe from','Sharp weekly essay + 3 curated links + soft offer tie-in','pstack'],
+        ['e11','EMAIL','Clean Promotional Sale Email','2 hrs/wk','SALES,TIME','Heavy image blasts landing in Gmail Promotions','Balanced text-and-visual layout with one clear CTA','pstack'],
+        ['e12','EMAIL','12-Month Holiday Email Calendar','3 hrs/wk','SALES,TIME','Only emailing during Black Friday and missing Q1–Q3','Year-round promo and cultural calendar mapped in advance','pstack'],
+        ['e13','EMAIL','Smart Audience Segmentation','2 hrs/wk','SALES,TIME','Blasting your whole list and hurting deliverability','VIP, 30-day engaged, and interest-based dynamic segments','pstack'],
+        ['e14','EMAIL','Wake Up Quiet Subscribers','2 hrs/wk','SALES,TIME','Dead subscribers dragging down your open rates','3-email re-engagement campaign with frequency choice','pstack'],
+        ['e15','EMAIL','Clean Sunset List-Hygiene Flow','1 hr/wk','TIME,SALES','Keeping unengaged contacts that trigger spam filters','Polite breakup email that automatically cleans your list','pstack'],
+        ['e16','EMAIL','High-Reply Plain-Text Founder Note','1 hr/wk','SALES,LEADS','Designed emails getting stuck in the Promotions tab','1:1 conversational letter that lands in the Primary inbox','pstack'],
+        ['e17','EMAIL','Product Update Email That Drives Use','2 hrs/wk','LAUNCH,SALES','Feature announcements customers skim and forget','Benefit-first update with a quick GIF and 1-click link','pstack'],
+        ['e18','EMAIL','Email + SMS Timing Playbook','2 hrs/wk','SALES,TIME','Blasting email and SMS at once and spiking opt-outs','Storytelling via email, final-hour urgency via SMS','pstack'],
+        ['e19','EMAIL','Inbox-Boosting Preheader Lines','1 hr/wk','SALES,TIME','Wasting preview text on "View in browser"','Curiosity-extending preheaders that lift mobile opens','pstack'],
+        ['e20','EMAIL','Turn Top Emails Into Short Videos','1 hr/wk','TIME,VIRAL','Writing great newsletters that only live in inboxes','Convert your best email essays into 45-second Reels','video'],
+        ['e21','EMAIL','Complete Email Revenue Audit','3 hrs/wk','SALES,TIME','Email making less than 25% of your total revenue','Check all 8 core flows, pop-ups, and inbox health','pstack'],
+        ['e22','EMAIL','Fix Spam & Deliverability Fast','2 hrs/wk','TIME,SALES','Important emails landing in Spam instead of Primary','Plain-English SPF, DKIM, DMARC, and warm-up checklist','pstack'],
+        ['e23','EMAIL','High-Impact Email A/B Test Plan','2 hrs/wk','SALES,TIME','Testing tiny button colors that never move revenue','Prioritize offer, angle, and plain-vs-designed tests','pstack'],
+        ['e24','EMAIL','Monthly Email Revenue Report','2 hrs/wk','TIME,SALES','Misleading open rates inflated by privacy tools','Focus on real clicks, flow revenue, and list growth','pstack'],
+        ['e25','EMAIL','VIP Loyalty & Churn Prevention','2 hrs/wk','SALES,TIME','Treating your best repeat buyers like strangers','Secret drops and founder thank-yous for top 10% buyers','pstack'],
+        ['e26','EMAIL','Smart Upsell & Cross-Sell Flow','2 hrs/wk','SALES,TIME','Leaving easy extra order value on the table','Complementary product offers timed to usage cycles','pstack'],
+        ['e27','EMAIL','60-Second Reactivation Blast','1 hr/wk','SALES,LEADS','Needing fast cash flow from your existing list','Simple 3-line "Are you still looking for X?" email','pstack'],
+        ['e28','EMAIL','Zero-Discount Urgency Sale','2 hrs/wk','SALES,LAUNCH','Training customers to only buy when you run 30% off','Limited-edition bonus and deadline campaign at full price','pstack'],
+        ['e29','EMAIL','Founder Story Nurture Sequence','2 hrs/wk','LEADS,SALES','Subscribers forgetting why they signed up','3 personal story emails that build deep brand loyalty','pstack'],
+        ['e30','EMAIL','Subscription Save-a-Cancel Flow','2 hrs/wk','SALES,TIME','Recurring customers cancelling without a second thought','Offer pause, skip, or swap options before they leave','pstack'],
+
+        // --- 7. LANDING PAGES & CRO (6) ---
+        ['c01','CRO','Above-the-Fold Hero Fix','2 hrs/wk','SALES,ADS','Visitors leaving in 5 seconds because your page is vague','Crystal-clear headline, visual proof, and single CTA','pstack'],
+        ['c02','CRO','Pricing Page Psychology Makeover','2 hrs/wk','SALES,LAUNCH','Buyers stalling on your pricing page out of confusion','3-tier layout with clear anchor and annual savings highlight','pstack'],
+        ['c03','CRO','Checkout Friction Killer','2 hrs/wk','SALES,TIME','Shoppers abandoning right at the payment step','Remove surprise fees, add express pay, and trust badges','pstack'],
+        ['c04','CRO','Strategic Social Proof Placement','2 hrs/wk','SALES,ADS','Hiding your best reviews at the bottom of the page','Place objection-matched proof right beside every button','pstack'],
+        ['c05','CRO','High-Converting Quiz Funnel','3 hrs/wk','LEADS,SALES','Shoppers unsure which product or plan fits them','4-question interactive guide that recommends and converts','pstack'],
+        ['c06','CRO','Speed-to-Trust Objection Crusher','2 hrs/wk','SALES,ADS','Cold traffic doubting your claims or guarantee','Clear risk-reversal, FAQs, and transparent comparison block','pstack'],
+
+        // --- 8. GOOGLE, YOUTUBE & TIKTOK ADS (6) ---
+        ['g01','SEARCH','High-Intent Search Ad Capture','2 hrs/wk','LEADS,ADS','Missing buyers actively typing your solution into Google','Focused exact-match search campaigns with negative shields','pstack'],
+        ['g02','SEARCH','YouTube 5-Second Skip Buster','3 hrs/wk','ADS,VIRAL','Viewers hitting "Skip Ad" before hearing your offer','Direct-response YouTube hook + demo script that holds','video'],
+        ['g03','SEARCH','Competitor Conquesting Ads','2 hrs/wk','ADS,LEADS','Letting rivals capture buyers searching alternatives','Compliant comparison search ads that win switchers','pstack'],
+        ['g04','SEARCH','Shopping Feed Profit Optimizer','2 hrs/wk','ADS,SALES','Google Shopping wasting spend on low-margin items','Prioritize high-margin best-sellers with sharp titles','pstack'],
+        ['g05','SEARCH','Local Service Lead Ads Play','2 hrs/wk','ADS,LEADS','Local businesses struggling for steady phone calls','Geo-targeted search and call ads that book jobs fast','prospector'],
+        ['g06','SEARCH','TikTok Search Intent Ads','2 hrs/wk','ADS,VIRAL','Missing Gen-Z buyers searching products on TikTok','Capture high-intent in-app searches with native demos','video'],
+
+        // --- 9. SEO & AI SEARCH DISCOVERY (6) ---
+        ['o01','SEO','Get Cited by ChatGPT & AI Search','2 hrs/wk','LEADS,LAUNCH','Being invisible when buyers ask AI tools for recommendations','Structure clear answers, data tables, and entity proof','radar'],
+        ['o02','SEO','Bottom-of-Funnel Comparison Pages','2 hrs/wk','SALES,LEADS','Missing high-intent "[You] vs [Competitor]" traffic','Honest comparison pages that convert ready buyers','pstack'],
+        ['o03','SEO','Programmatic Landing Page Engine','3 hrs/wk','LEADS,TIME','Writing one blog post a month with slow traffic growth','Scalable use-case and integration pages that rank fast','pstack'],
+        ['o04','SEO','Technical Traffic Recovery Check','2 hrs/wk','TIME,LEADS','Slow pages and crawl errors quietly hurting rankings','Plain-English speed, mobile, and indexing fix checklist','pstack'],
+        ['o05','SEO','30-Day Content Refresh Sprint','2 hrs/wk','LEADS,TIME','Old articles slipping from page 1 to page 2','Fast update playbook to reclaim lost organic traffic','radar'],
+        ['o06','SEO','Digital PR Backlink Magnet','3 hrs/wk','LEADS,LAUNCH','Great content not ranking due to low authority','Publish mini data studies journalists naturally link to','prospector'],
+
+        // --- 10. LINKEDIN & B2B LEADS (6) ---
+        ['b01','B2B','Executive Thought Leadership Engine','2 hrs/wk','LEADS,VIRAL','Company pages getting zero reach on LinkedIn','Turn 20-minute founder voice notes into 4 inbound posts','prospector'],
+        ['b02','B2B','Cold Outreach That Gets Replies','2 hrs/wk','LEADS,SALES','Long salesy cold emails going straight to delete','Short, trigger-based 4-touch sequences under 75 words','prospector'],
+        ['b03','B2B','Hiring-Signal Account Targeting','3 hrs/wk','LEADS,SALES','Pitching companies that have zero budget right now','Target companies actively hiring senior roles with real pain','prospector'],
+        ['b04','B2B','ROI Case Study Sales Deck','3 hrs/wk','SALES,LEADS','Deals stalling because champions can’t sell their boss','Problem-to-ROI story deck that speeds up approvals','prospector'],
+        ['b05','B2B','Founder-Led Demand Engine','2 hrs/wk','LEADS,LAUNCH','Relying 100% on expensive cold ads for B2B pipeline','Weekly rhythm of posts, comments, and warm DMs','radar'],
+        ['b06','B2B','Warm Intro Network Play','2 hrs/wk','LEADS,SALES','Cold outreach taking too long for enterprise deals','Map shared connections and send forwardable intro blurbs','prospector'],
+
+        // --- 11. ANALYTICS, MARGINS & PROFIT (6) ---
+        ['r01','MATH','Profit-First Ad Budgeting','2 hrs/wk','ADS,SALES','Scaling ad spend while actual bank profit shrinks','Set clear break-even targets based on real product margin','pstack'],
+        ['r02','MATH','CAC Payback Calculator','2 hrs/wk','SALES,TIME','Not knowing how fast you earn back acquisition cost','Simple 30/60/90-day payback view to scale safely','pstack'],
+        ['r03','MATH','Offer & Pricing Tier Redesign','2 hrs/wk','SALES,LAUNCH','Undercharging and attracting high-maintenance buyers','Restructure tiers to lift average order value by 20%+','pstack'],
+        ['r04','MATH','LTV & Retention Levers','2 hrs/wk','SALES,TIME','Constantly chasing new customers to replace churn','Identify the 3 highest-leverage repeat-purchase triggers','pstack'],
+        ['r05','MATH','Attribution Reality Check','2 hrs/wk','ADS,TIME','Ad platforms taking credit for the same sale twice','Simple blended efficiency check so you know what’s real','pstack'],
+        ['r06','MATH','Weekly Executive Growth Scorecard','2 hrs/wk','TIME,SALES','Drowning in 5 different analytics tabs every Monday','One 10-metric dashboard showing revenue health in 60s','pstack'],
+
+        // --- 12. BRAND, PR & COMMUNITY (6) ---
+        ['p01','BRAND','Category-of-One Positioning','2 hrs/wk','LAUNCH,SALES','Competing on price because you look like everyone else','Define your sharp point of view and unmistakable wedge','radar'],
+        ['p02','BRAND','Podcast Guest Pitch Engine','2 hrs/wk','LEADS,VIRAL','Missing high-trust 45-minute audience interviews','Short, value-packed host pitch that books niche podcasts','prospector'],
+        ['p03','BRAND','Press-Worthy Data Study','3 hrs/wk','LEADS,LAUNCH','Struggling to get mentioned in industry newsletters','Turn customer survey insights into a shareable report','radar'],
+        ['p04','BRAND','Private Community Playbook','3 hrs/wk','SALES,LEADS','Customers buying once with zero emotional loyalty','Build a high-signal customer hub that drives referrals','radar'],
+        ['p05','BRAND','Crisis & Reputation Shield','2 hrs/wk','TIME,LAUNCH','Panicking when a bug or negative post goes viral','Calm, transparent response templates that preserve trust','pstack'],
+        ['p06','BRAND','Customer Advocacy & Referral Loop','2 hrs/wk','LEADS,SALES','Leaving word-of-mouth growth completely to chance','Turn delighted buyers into vocal ambassadors on autopilot','pstack']
+      ];
+
+      const PLAYBOOKS = RAW_PLAYBOOKS.map(r => ({
+        id: r[0],
+        cat: r[1],
+        catName: CAT_MAP[r[1]].name,
+        title: r[2],
+        timeSaved: r[3],
+        goals: r[4].split(','),
+        fixes: r[5],
+        result: r[6],
+        toolId: r[7]
+      }));
+      const PB_MAP = Object.fromEntries(PLAYBOOKS.map(p => [p.id, p]));
+
+      // =====================================================================
+      // 4. FIVE ONE-CLICK FREE OUTCOME BUNDLES (EUROS ONLY!)
+      // =====================================================================
+      const BUNDLES = [
+        {
+          id: 'b2b',
+          name: 'B2B Lead Machine',
+          replaces: 'Replaces €1,100+/mo in prospecting tools',
+          tools: ['prospector', 'radar', 'pstack'],
+          playbooks: ['b03', 'b02', 'b01', 'x27', 'b04']
+        },
+        {
+          id: 'viral',
+          name: 'Viral Short-Form Engine',
+          replaces: 'Replaces €850+/mo in video strategy tools',
+          tools: ['video', 'radar'],
+          playbooks: ['s01', 's04', 's31', 's16', 's33', 'u04']
+        },
+        {
+          id: 'meta',
+          name: 'Profitable Meta Ad Turnaround',
+          replaces: 'Replaces €950+/mo in ad spy & creative tools',
+          tools: ['video', 'pstack'],
+          playbooks: ['m04', 'm06', 'm03', 'u21', 'm23', 'r01']
+        },
+        {
+          id: 'launch',
+          name: 'Explosive Launch Kit',
+          replaces: 'Replaces €700+/mo in launch & PR tools',
+          tools: ['radar', 'pstack', 'video'],
+          playbooks: ['l02', 'l05', 'l06', 'l07', 'l08', 'l10']
+        },
+        {
+          id: 'full',
+          name: 'Full-Funnel Revenue Stack',
+          replaces: 'Replaces €2,200+/mo in marketing SaaS',
+          tools: ['prospector', 'video', 'radar', 'pstack'],
+          playbooks: ['b03', 'm03', 's04', 'c01', 'e05', 'r01']
+        }
+      ];
+
+      // =====================================================================
+      // 5. POPUP AUTOMATION SERVICES (EUROS ONLY!)
+      // =====================================================================
+      const POPUP_SERVICES = [
+        {
+          id: 'prospector',
+          title: 'B2B Lead & Outreach Autopilot',
+          desc: 'Outreach Prospector MCP — daily CEOs, verified emails & tailored messages',
+          euro: 500,
+          minHrs: 5,
+          maxHrs: 8
+        },
+        {
+          id: 'video',
+          title: 'Short-Form Video & Carousel Factory',
+          desc: 'Instagram & TikTok Agent Skill — auto-graded hooks, cuts & 8-slide decks',
+          euro: 250,
+          minHrs: 4,
+          maxHrs: 6
+        },
+        {
+          id: 'radar',
+          title: '24/7 Hot LinkedIn & X Buyer Alerts',
+          desc: 'Snowflake Intent Radar — instant alerts on urgent 24h posts scored 0–100',
+          euro: 300,
+          minHrs: 3,
+          maxHrs: 5
+        },
+        {
+          id: 'pstack',
+          title: 'AI Safety Net & Self-Healing Ops',
+          desc: 'PStack Telemetry — error blocking, plain-English logs & daily self-checks',
+          euro: 200,
+          minHrs: 2,
+          maxHrs: 4
+        },
+        {
+          id: 'custom',
+          title: 'Custom Playbook Workflow',
+          desc: 'Any of the 220 Free Playbooks wired directly into your stack',
+          euro: 350,
+          minHrs: 4,
+          maxHrs: 7
+        }
+      ];
+
+      // =====================================================================
+      // 6. APP STATE
+      // =====================================================================
+      const state = {
+        goal: 'ALL',
+        cat: 'ALL',
+        search: '',
+        visibleLimit: 24,
+        stackTools: [],
+        stackPlaybooks: [],
+        businessContext: '',
+        activePlaybookId: null,
+        lastSolverQuery: '',
+        lastSolverTools: [],
+        lastSolverPlaybooks: [],
+        popupSelected: ['prospector'],
+        popupCustomLabel: 'Any of the 220 Free Playbooks wired directly into your stack',
+        popupTimeline: 'This Week',
+        popupAutoShown: false,
+        cmdActiveIdx: 0,
+        cmdItems: []
+      };
+
+      // =====================================================================
+      // 7. UTILITIES & PERSISTENCE
+      // =====================================================================
+      function escapeHtml(str) {
+        return String(str).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+      }
+
+      function showToast(msg, tone = 'emerald') {
+        const box = document.getElementById('toastContainer');
+        const el = document.createElement('div');
+        const border = tone === 'vermilion' ? 'border-vermilion text-vermilion' : 'border-emeraldFree text-emeraldFree';
+        const dot = tone === 'vermilion' ? 'bg-vermilion' : 'bg-emeraldFree';
+        el.className = `toast-in pointer-events-auto px-4 py-3 rounded-xl bg-obsidian border ${border} text-xs font-bold shadow-2xl flex items-center gap-2`;
+        el.innerHTML = `<span class="w-2 h-2 rounded-full ${dot}"></span><span>${escapeHtml(msg)}</span>`;
+        box.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = '0';
+          el.style.transition = 'opacity 0.25s ease';
+          setTimeout(() => el.remove(), 260);
+        }, 2600);
+      }
+
+      function copyText(text, label = 'Copied to clipboard!') {
+        const fallback = () => {
+          try {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+            showToast(label, 'emerald');
+          } catch (e) {
+            showToast('Copy failed — please select and copy manually', 'vermilion');
+          }
+        };
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(() => showToast(label, 'emerald')).catch(fallback);
+        } else {
+          fallback();
+        }
+      }
+
+      function downloadFile(filename, content, mime = 'text/markdown') {
+        const blob = new Blob([content], { type: mime });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast(`Downloaded ${filename}`, 'emerald');
+      }
+
+      function persistStack() {
+        try {
+          localStorage.setItem(STORAGE_KEYS.stack, JSON.stringify({
+            tools: state.stackTools,
+            playbooks: state.stackPlaybooks
+          }));
+        } catch (_) {}
+      }
+
+      function loadPersistedState() {
+        try {
+          const savedCtx = localStorage.getItem(STORAGE_KEYS.context);
+          if (savedCtx) state.businessContext = savedCtx;
+          const savedStack = JSON.parse(localStorage.getItem(STORAGE_KEYS.stack) || 'null');
+          if (savedStack && Array.isArray(savedStack.tools) && Array.isArray(savedStack.playbooks)) {
+            state.stackTools = savedStack.tools.filter(id => Boolean(TOOLS[id]));
+            state.stackPlaybooks = savedStack.playbooks.filter(id => Boolean(PB_MAP[id]));
+          }
+        } catch (_) {}
+      }
+
+      function syncBodyLock() {
+        const drawerOpen = document.getElementById('playbookDrawer').classList.contains('open');
+        const popupOpen = !document.getElementById('autoPopupModal').classList.contains('hidden');
+        const cmdOpen = !document.getElementById('cmdModal').classList.contains('hidden');
+        const anyOpen = drawerOpen || popupOpen || cmdOpen;
+        document.body.style.overflow = anyOpen ? 'hidden' : '';
+        const pill = document.getElementById('floatingConciergeBtn');
+        if (pill) pill.classList.toggle('hidden', anyOpen);
+      }
+
+      function buildPlaybookPrompt(pb) {
+        const bizBlock = state.businessContext.trim()
+          ? `MY BUSINESS CONTEXT:\n${state.businessContext.trim()}`
+          : '[PASTE YOUR BUSINESS DETAILS HERE]';
+
+        return `Act as a senior growth strategist and conversion copywriter.
+
+PLAYBOOK: ${pb.title} (100% Free — €0)
+CHANNEL: ${pb.catName}
+PROBLEM TO FIX: ${pb.fixes}
+DESIRED END RESULT: ${pb.result}
+
+BEFORE WRITING, USE MY CONTEXT BELOW (OR ASK ME THESE 3 QUICK QUESTIONS IF MISSING):
+1. What is my product/service and who is my ideal buyer?
+2. What is the #1 objection or frustration my buyers mention most?
+3. What is my current offer or call-to-action?
+
+THEN DELIVER:
+1. A sharp, plain-English action plan tailored to my business (zero fluff).
+2. Ready-to-publish copy, scripts, or step-by-step assets I can ship today.
+3. Three common mistakes to avoid so I get results faster.
+4. One clear metric to watch over the next 7 days.
+
+${bizBlock}`;
+      }
+
+      window.__copyClone = function (repoName) {
+        copyText(`git clone https://github.com/andrew4522-cr/${repoName}.git`, `Copied git clone for ${repoName}!`);
+      };
+
+      // Gracefully display live GitHub star badges only when count > 0
+      function hydrateGitHubStars() {
+        fetch('https://api.github.com/users/andrew4522-cr/repos?per_page=30')
+          .then(r => r.ok ? r.json() : [])
+          .then(repos => {
+            if (!Array.isArray(repos)) return;
+            repos.forEach(repo => {
+              if (repo.stargazers_count > 0) {
+                const badge = document.querySelector(`[data-gh-stars="${repo.name}"]`);
+                if (badge) {
+                  badge.textContent = `★ ${repo.stargazers_count}`;
+                  badge.classList.remove('hidden');
+                }
+              }
+            });
+          })
+          .catch(() => {});
+      }
+
+      // =====================================================================
+      // 8. INSTANT FREE PROBLEM SOLVER
+      // =====================================================================
+      function renderSolverCards() {
+        if (!state.lastSolverQuery) return;
+        const matchedTools = state.lastSolverTools.map(id => TOOLS[id]).filter(Boolean);
+        const matchedPbs = state.lastSolverPlaybooks.map(id => PB_MAP[id]).filter(Boolean);
+
+        document.getElementById('solverToolsRow').innerHTML = matchedTools.map(t => {
+          const inStack = state.stackTools.includes(t.id);
+          return `
+            <div class="p-4 rounded-2xl border border-emeraldFree/30 bg-emeraldFree/5 flex flex-col justify-between gap-3">
+              <div>
+                <div class="font-mono text-[10px] font-bold uppercase text-emeraldFree">CREATED BY ME • FREE (€0)</div>
+                <div class="font-display text-base font-bold text-obsidian mt-0.5">${t.name}</div>
+                <p class="text-xs text-muted mt-1">${t.short}</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-3">
+                <a href="${t.github}" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-obsidian hover:text-vermilion">Get Free on GitHub ↗</a>
+                <button onclick="window.__toggleToolInStack('${t.id}')" class="text-xs font-bold ${inStack ? 'text-obsidian' : 'text-emeraldFree'} hover:underline">
+                  ${inStack ? '✓ In Free Stack' : '+ Add to Free Stack'}
+                </button>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        document.getElementById('solverPlaybooksGrid').innerHTML = matchedPbs.map(pb => {
+          const inStack = state.stackPlaybooks.includes(pb.id);
+          return `
+            <div class="p-4 rounded-2xl border border-hairline bg-alabaster flex flex-col justify-between gap-3">
+              <div>
+                <div class="font-mono text-[10px] font-bold uppercase text-vermilion">${pb.catName} • €0</div>
+                <div class="text-sm font-bold text-obsidian mt-0.5">${pb.title}</div>
+                <p class="text-xs text-muted mt-1">${pb.result}</p>
+              </div>
+              <div class="flex items-center justify-between pt-2 border-t border-hairline">
+                <button onclick="window.__openPlaybook('${pb.id}')" class="text-xs font-bold text-obsidian hover:text-vermilion">Open Free Guide →</button>
+                <button onclick="window.__togglePlaybookInStack('${pb.id}')" class="text-xs font-bold ${inStack ? 'text-obsidian' : 'text-emeraldFree'}">
+                  ${inStack ? '✓ In Stack' : '+ Stack'}
+                </button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function runProblemSolver(query, shouldScroll = true) {
+        const q = (query || '').trim();
+        if (!q) {
+          showToast('Type your growth bottleneck or click a symptom chip!', 'vermilion');
+          return;
+        }
+        state.lastSolverQuery = q;
+        const lower = q.toLowerCase();
+        const words = lower.split(/[^a-z0-9]+/).filter(w => w.length > 2);
+
+        const matchedTools = Object.values(TOOLS)
+          .map(t => {
+            let sc = 0;
+            words.forEach(w => { if (t.tags.includes(w) || t.short.toLowerCase().includes(w)) sc += 5; });
+            return { tool: t, sc };
+          })
+          .sort((a, b) => b.sc - a.sc)
+          .slice(0, 2)
+          .map(x => x.tool);
+
+        const matchedPbs = PLAYBOOKS.map(pb => {
+          let sc = 0;
+          const hay = `${pb.title} ${pb.catName} ${pb.fixes} ${pb.result}`.toLowerCase();
+          words.forEach(w => {
+            if (pb.title.toLowerCase().includes(w)) sc += 8;
+            if (hay.includes(w)) sc += 4;
+          });
+          if (lower.includes('cold') || lower.includes('b2b') || lower.includes('lead')) {
+            if (pb.cat === 'B2B' || pb.cat === 'X') sc += 7;
+          }
+          if (lower.includes('reel') || lower.includes('tiktok') || lower.includes('video') || lower.includes('3 second')) {
+            if (pb.cat === 'SHORT' || pb.cat === 'UGC') sc += 7;
+          }
+          if (lower.includes('meta') || lower.includes('ad') || lower.includes('cash')) {
+            if (pb.cat === 'META' || pb.cat === 'MATH') sc += 7;
+          }
+          if (lower.includes('launch') || lower.includes('traction')) {
+            if (pb.cat === 'LAUNCH') sc += 8;
+          }
+          if (lower.includes('automation') || lower.includes('breaking')) {
+            if (pb.toolId === 'pstack') sc += 6;
+          }
+          return { pb, sc };
+        })
+          .sort((a, b) => b.sc - a.sc)
+          .slice(0, 6)
+          .map(x => x.pb);
+
+        state.lastSolverTools = matchedTools.map(t => t.id);
+        state.lastSolverPlaybooks = matchedPbs.map(p => p.id);
+
+        document.getElementById('solverHeading').textContent = `Free Action Plan for: "${q}"`;
+        renderSolverCards();
+
+        const resEl = document.getElementById('solverResults');
+        resEl.classList.remove('hidden');
+        if (shouldScroll) {
+          resEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+      }
+
+      // =====================================================================
+      // 9. 220 FREE PLAYBOOKS LIBRARY
+      // =====================================================================
+      function renderCategoryTabs() {
+        const box = document.getElementById('categoryTabs');
+        const allBtn = `
+          <button data-cat="ALL" class="cat-tab px-3 py-1.5 rounded-full text-xs font-bold transition-colors ${state.cat === 'ALL' ? 'bg-vermilion text-alabaster' : 'bg-alabaster text-muted hover:text-obsidian'}">
+            All Categories (220)
+          </button>
+        `;
+        const tabs = CATEGORIES.map(c => {
+          const count = PLAYBOOKS.filter(p => p.cat === c.id).length;
+          const active = state.cat === c.id;
+          return `
+            <button data-cat="${c.id}" class="cat-tab px-3 py-1.5 rounded-full text-xs font-bold transition-colors ${active ? 'bg-vermilion text-alabaster' : 'bg-alabaster text-muted hover:text-obsidian'}">
+              ${c.name} (${count})
+            </button>
+          `;
+        }).join('');
+        box.innerHTML = allBtn + tabs;
+
+        box.querySelectorAll('.cat-tab').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.cat = btn.getAttribute('data-cat');
+            state.visibleLimit = 24;
+            renderCategoryTabs();
+            renderPlaybooks();
+          });
+        });
+      }
+
+      function getFilteredPlaybooks() {
+        let list = PLAYBOOKS;
+        if (state.cat !== 'ALL') list = list.filter(p => p.cat === state.cat);
+        if (state.goal !== 'ALL') list = list.filter(p => p.goals.includes(state.goal));
+        if (state.search.trim()) {
+          const q = state.search.toLowerCase().trim();
+          list = list.filter(p =>
+            p.title.toLowerCase().includes(q) ||
+            p.catName.toLowerCase().includes(q) ||
+            p.fixes.toLowerCase().includes(q) ||
+            p.result.toLowerCase().includes(q)
+          );
+        }
+        return list;
+      }
+
+      function renderPlaybooks() {
+        const list = getFilteredPlaybooks();
+        const shown = list.slice(0, state.visibleLimit);
+        document.getElementById('libraryCountLabel').textContent = `Showing ${shown.length} of ${list.length} free playbooks`;
+
+        const hasFilters = state.cat !== 'ALL' || state.goal !== 'ALL' || state.search.trim().length > 0;
+        document.getElementById('resetFiltersBtn').classList.toggle('hidden', !hasFilters);
+
+        const grid = document.getElementById('playbooksGrid');
+        if (shown.length === 0) {
+          grid.innerHTML = `<div class="col-span-full p-12 rounded-2xl border border-hairline bg-white text-center text-sm text-muted">No playbooks match that filter. Try clearing your search or clicking Reset!</div>`;
+        } else {
+          grid.innerHTML = shown.map(pb => {
+            const inStack = state.stackPlaybooks.includes(pb.id);
+            return `
+              <article class="rounded-2xl border border-hairline bg-white p-5 hover:border-obsidian hover:shadow-md transition-all flex flex-col justify-between gap-4">
+                <div>
+                  <div class="flex items-center justify-between gap-2 mb-2.5">
+                    <span class="font-mono text-[10px] font-bold uppercase text-vermilion">${pb.catName}</span>
+                    <span class="px-2 py-0.5 rounded-full bg-emeraldFree/10 text-emeraldFree font-mono text-[10px] font-bold">FREE • €0</span>
+                  </div>
+                  <button onclick="window.__openPlaybook('${pb.id}')" class="text-left font-display text-base font-bold text-obsidian hover:text-vermilion transition-colors leading-snug">
+                    ${pb.title}
+                  </button>
+                  <p class="mt-2 text-xs text-muted leading-relaxed">
+                    <strong class="text-obsidian">Fixes:</strong> ${pb.fixes}.
+                  </p>
+                </div>
+                <div class="flex items-center justify-between gap-2 pt-3 border-t border-hairline">
+                  <button onclick="window.__openPlaybook('${pb.id}')" class="text-xs font-bold text-obsidian hover:text-vermilion transition-colors">
+                    Open Guide →
+                  </button>
+                  <button onclick="window.__togglePlaybookInStack('${pb.id}')" class="px-3 py-1.5 rounded-full text-[11px] font-bold transition-colors ${inStack ? 'bg-emeraldFree text-alabaster' : 'bg-alabaster2 hover:bg-obsidian hover:text-alabaster text-obsidian'}">
+                    ${inStack ? '✓ In Stack' : '+ Add to Stack'}
+                  </button>
+                </div>
+              </article>
+            `;
+          }).join('');
+        }
+
+        const pagBar = document.getElementById('paginationBar');
+        pagBar.classList.toggle('hidden', shown.length >= list.length);
+      }
+
+      // =====================================================================
+      // 10. PLAYBOOK ACTION DRAWER
+      // =====================================================================
+      function syncDrawerStackBtn() {
+        const btn = document.getElementById('drawerAddStackBtn');
+        if (!btn || !state.activePlaybookId) return;
+        const inStack = state.stackPlaybooks.includes(state.activePlaybookId);
+        btn.textContent = inStack ? '✓ In My Free Stack (Remove)' : '+ Add to My Free Stack';
+        btn.className = inStack
+          ? 'flex-1 py-2.5 px-4 rounded-full bg-emeraldFree hover:bg-emeraldFree/90 text-alabaster font-bold text-xs transition-colors'
+          : 'flex-1 py-2.5 px-4 rounded-full border border-obsidian hover:bg-obsidian hover:text-alabaster text-obsidian font-bold text-xs transition-colors';
+      }
+
+      window.__openPlaybook = function (id) {
+        const pb = PB_MAP[id];
+        if (!pb) return;
+        state.activePlaybookId = id;
+        const tool = TOOLS[pb.toolId];
+
+        document.getElementById('drawerCategory').textContent = pb.catName;
+        document.getElementById('drawerTitle').textContent = pb.title;
+        document.getElementById('drawerProblem').textContent = pb.fixes;
+        document.getElementById('drawerResult').textContent = pb.result;
+
+        document.getElementById('drawerChecklist').innerHTML = `
+          <li class="flex items-start gap-2"><span class="font-mono font-bold text-emeraldFree">01.</span><span>Copy the free prompt below and paste your business context into ChatGPT, Claude, or Cursor.</span></li>
+          <li class="flex items-start gap-2"><span class="font-mono font-bold text-emeraldFree">02.</span><span>Ship the output immediately to fix: <strong>${pb.fixes.toLowerCase()}</strong>.</span></li>
+          <li class="flex items-start gap-2"><span class="font-mono font-bold text-emeraldFree">03.</span><span>Pair with <strong>${tool.name}</strong> (€0) to put this workflow on autopilot and save ~${pb.timeSaved}.</span></li>
+        `;
+
+        document.getElementById('drawerPairsName').textContent = `${tool.name} — ${tool.short}`;
+        document.getElementById('drawerPairsLink').href = tool.github;
+        document.getElementById('drawerBusinessContext').value = state.businessContext;
+        document.getElementById('drawerPromptCode').textContent = buildPlaybookPrompt(pb);
+        syncDrawerStackBtn();
+
+        document.getElementById('drawerBackdrop').classList.remove('hidden');
+        const drawer = document.getElementById('playbookDrawer');
+        drawer.classList.remove('closed');
+        drawer.classList.add('open');
+        syncBodyLock();
+      };
+
+      function closeDrawer() {
+        document.getElementById('drawerBackdrop').classList.add('hidden');
+        const drawer = document.getElementById('playbookDrawer');
+        drawer.classList.remove('open');
+        drawer.classList.add('closed');
+        syncBodyLock();
+      }
+
+      // =====================================================================
+      // 11. FREE GROWTH STACK & EURO (€) SAVINGS CALCULATOR
+      // =====================================================================
+      function renderBundles() {
+        const box = document.getElementById('bundleButtons');
+        box.innerHTML = BUNDLES.map(b => `
+          <button data-bundle="${b.id}" class="bundle-btn w-full text-left p-4 rounded-2xl border border-hairlineDark bg-obsidian2 hover:border-vermilion transition-all group">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-display text-sm font-bold text-alabaster group-hover:text-vermilion">${b.name}</span>
+              <span class="px-2 py-0.5 rounded-full bg-emeraldFree/15 text-emeraldFree font-mono text-[10px] font-bold">FREE • €0</span>
+            </div>
+            <div class="text-xs text-mutedDark mt-1">${b.replaces}</div>
+            <div class="font-mono text-[10px] text-alabaster/60 mt-1.5">${b.tools.length} Free AI Tools + ${b.playbooks.length} Free Playbooks</div>
+          </button>
+        `).join('');
+
+        box.querySelectorAll('.bundle-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const b = BUNDLES.find(x => x.id === btn.getAttribute('data-bundle'));
+            if (!b) return;
+            state.stackTools = [...b.tools];
+            state.stackPlaybooks = [...b.playbooks];
+            persistStack();
+            renderStack();
+            renderPlaybooks();
+            renderSolverCards();
+            updateToolButtons();
+            syncDrawerStackBtn();
+            showToast(`Loaded "${b.name}" (€0)`, 'emerald');
+          });
+        });
+      }
+
+      function updateToolButtons() {
+        document.querySelectorAll('.tool-stack-btn').forEach(btn => {
+          const tid = btn.getAttribute('data-stack-tool');
+          const active = state.stackTools.includes(tid);
+          btn.textContent = active ? '✓ In Free Stack' : '+ Add to Free Stack';
+          btn.className = active
+            ? 'tool-stack-btn flex-1 sm:flex-none px-4 py-2.5 rounded-full bg-emeraldFree text-alabaster text-xs font-bold transition-colors'
+            : 'tool-stack-btn flex-1 sm:flex-none px-4 py-2.5 rounded-full border border-hairlineDark bg-obsidian3 hover:border-emeraldFree text-alabaster text-xs font-bold transition-colors';
+        });
+      }
+
+      function renderStack() {
+        const totalItems = state.stackTools.length + state.stackPlaybooks.length;
+        document.getElementById('navStackCount').textContent = totalItems;
+        const mobileCount = document.getElementById('mobileStackCount');
+        if (mobileCount) mobileCount.textContent = totalItems;
+
+        const euroSaved = state.stackTools.reduce((sum, tid) => sum + (TOOLS[tid]?.euro || 0), 0)
+          + Math.min(state.stackPlaybooks.length * 45, 950);
+        const hrsSaved = state.stackTools.reduce((sum, tid) => sum + (TOOLS[tid]?.hours || 0), 0)
+          + Math.round(state.stackPlaybooks.length * 1.5);
+
+        document.getElementById('calcMoneySaved').textContent = euroSaved > 0 ? `€${euroSaved.toLocaleString()}+/mo` : '€0/mo';
+        document.getElementById('calcAnnualSaved').textContent = euroSaved > 0 ? `€${(euroSaved * 12).toLocaleString()}+/yr saved` : '€0/yr saved';
+        document.getElementById('calcHoursSaved').textContent = hrsSaved > 0 ? `${hrsSaved}+ hrs/wk` : '0 hrs/wk';
+
+        const list = document.getElementById('activeStackList');
+        if (totalItems === 0) {
+          list.innerHTML = `<div class="p-6 rounded-2xl border border-dashed border-hairlineDark text-center text-xs text-mutedDark">Your Free Stack is empty. Click any 1-click bundle on the left or add any free tool/playbook!</div>`;
+          return;
+        }
+
+        const toolRows = state.stackTools.map(tid => {
+          const t = TOOLS[tid];
+          return `
+            <div class="p-3 rounded-xl border border-emeraldFree/30 bg-emeraldFree/10 flex items-center justify-between gap-3">
+              <div>
+                <div class="text-xs font-bold text-alabaster">${t.name} <span class="font-mono text-[10px] text-emeraldFree ml-1">FREE TOOL • €0</span></div>
+                <div class="text-[11px] text-mutedDark">Replaces €${t.euro}+/mo</div>
+              </div>
+              <button aria-label="Remove ${t.name}" onclick="window.__toggleToolInStack('${tid}')" class="text-xs text-mutedDark hover:text-vermilion px-2">✕</button>
+            </div>
+          `;
+        });
+
+        const pbRows = state.stackPlaybooks.map(pid => {
+          const pb = PB_MAP[pid];
+          if (!pb) return '';
+          return `
+            <div class="p-3 rounded-xl border border-hairlineDark bg-obsidian3 flex items-center justify-between gap-3">
+              <div>
+                <button onclick="window.__openPlaybook('${pid}')" class="text-left text-xs font-bold text-alabaster hover:text-vermilion">${pb.title}</button>
+                <div class="text-[11px] text-mutedDark">${pb.catName} • €0</div>
+              </div>
+              <button aria-label="Remove ${pb.title}" onclick="window.__togglePlaybookInStack('${pid}')" class="text-xs text-mutedDark hover:text-vermilion px-2">✕</button>
+            </div>
+          `;
+        });
+
+        list.innerHTML = [...toolRows, ...pbRows].join('');
+      }
+
+      window.__toggleToolInStack = function (tid) {
+        if (state.stackTools.includes(tid)) {
+          state.stackTools = state.stackTools.filter(x => x !== tid);
+          showToast(`Removed ${TOOLS[tid].name}`, 'vermilion');
+        } else {
+          state.stackTools.push(tid);
+          showToast(`Added ${TOOLS[tid].name} (€0) to Free Stack`, 'emerald');
+        }
+        persistStack();
+        renderStack();
+        renderSolverCards();
+        updateToolButtons();
+      };
+
+      window.__togglePlaybookInStack = function (pid) {
+        if (state.stackPlaybooks.includes(pid)) {
+          state.stackPlaybooks = state.stackPlaybooks.filter(x => x !== pid);
+          showToast(`Removed "${PB_MAP[pid].title}"`, 'vermilion');
+        } else {
+          state.stackPlaybooks.push(pid);
+          showToast(`Added "${PB_MAP[pid].title}" (€0)`, 'emerald');
+        }
+        persistStack();
+        renderStack();
+        renderPlaybooks();
+        renderSolverCards();
+        syncDrawerStackBtn();
+      };
+
+      // =====================================================================
+      // 12. KILLER AUTOMATION POPUP HOOK
+      // =====================================================================
+      function renderPopupServices() {
+        const box = document.getElementById('popupServiceCards');
+        box.innerHTML = POPUP_SERVICES.map(svc => {
+          const checked = state.popupSelected.includes(svc.id);
+          const desc = svc.id === 'custom' ? state.popupCustomLabel : svc.desc;
+          return `
+            <label class="flex items-start gap-3 p-3 rounded-xl border cursor-pointer transition-all ${checked ? 'border-vermilion bg-vermilion/5' : 'border-hairline bg-white hover:border-obsidian'}">
+              <input type="checkbox" value="${svc.id}" ${checked ? 'checked' : ''} class="popup-svc-cb mt-0.5 accent-vermilion w-4 h-4 rounded" />
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-bold text-obsidian">${svc.title}</span>
+                  <span class="font-mono text-[10px] font-bold text-emeraldFree shrink-0">Replaces €${svc.euro}+/mo</span>
+                </div>
+                <div class="text-[11px] text-muted mt-0.5">${escapeHtml(desc)}</div>
+              </div>
+            </label>
+          `;
+        }).join('');
+
+        box.querySelectorAll('.popup-svc-cb').forEach(cb => {
+          cb.addEventListener('change', () => {
+            const id = cb.value;
+            if (cb.checked && !state.popupSelected.includes(id)) {
+              state.popupSelected.push(id);
+            } else if (!cb.checked) {
+              state.popupSelected = state.popupSelected.filter(x => x !== id);
+            }
+            renderPopupServices();
+            updatePopupImpact();
+          });
+        });
+      }
+
+      function updatePopupImpact() {
+        const chosen = POPUP_SERVICES.filter(s => state.popupSelected.includes(s.id));
+        const totalEuro = chosen.reduce((s, x) => s + x.euro, 0);
+        const minH = chosen.reduce((s, x) => s + x.minHrs, 0);
+        const maxH = chosen.reduce((s, x) => s + x.maxHrs, 0);
+
+        document.getElementById('popupTimeSaved').textContent = chosen.length ? `${minH}–${maxH} hrs / wk` : '0 hrs / wk';
+        document.getElementById('popupEuroSaved').textContent = chosen.length ? `€${totalEuro.toLocaleString()}+ / mo` : '€0 / mo';
+      }
+
+      window.__openAutoPopup = function (opts = {}) {
+        state.popupAutoShown = true;
+        if (opts.preselect && opts.preselect.length) {
+          state.popupSelected = [...new Set(opts.preselect)];
+        } else if (state.popupSelected.length === 0) {
+          state.popupSelected = ['prospector'];
+        }
+        state.popupCustomLabel = opts.customLabel || 'Any of the 220 Free Playbooks wired directly into your stack';
+        if (opts.goal) {
+          document.getElementById('popupGoal').value = opts.goal;
+        }
+
+        document.getElementById('autoPopupForm').classList.remove('hidden');
+        document.getElementById('autoPopupSuccess').classList.add('hidden');
+        renderPopupServices();
+        updatePopupImpact();
+
+        const modal = document.getElementById('autoPopupModal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        syncBodyLock();
+      };
+
+      function closeAutoPopup() {
+        const modal = document.getElementById('autoPopupModal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        syncBodyLock();
+      }
+
+      // Smart Non-Intrusive Auto-Trigger (Once per session: 45% scroll after 14s OR desktop exit-intent after 8s)
+      function initPopupTriggers() {
+        const loadTime = Date.now();
+        window.addEventListener('scroll', () => {
+          if (state.popupAutoShown) return;
+          const elapsed = (Date.now() - loadTime) / 1000;
+          const scrollPct = (window.scrollY + window.innerHeight) / document.documentElement.scrollHeight;
+          if (elapsed >= 14 && scrollPct >= 0.45) {
+            window.__openAutoPopup({ source: 'Scroll Auto-Trigger' });
+          }
+        }, { passive: true });
+
+        document.addEventListener('mouseout', e => {
+          if (state.popupAutoShown) return;
+          const elapsed = (Date.now() - loadTime) / 1000;
+          if (elapsed >= 8 && e.clientY <= 4 && !e.relatedTarget) {
+            window.__openAutoPopup({ source: 'Exit-Intent Auto-Trigger' });
+          }
+        });
+      }
+
+      // =====================================================================
+      // 13. COMMAND PALETTE (⌘K / Ctrl+K + Arrow Keys)
+      // =====================================================================
+      function openCmd() {
+        const m = document.getElementById('cmdModal');
+        m.classList.remove('hidden');
+        m.classList.add('flex');
+        const inp = document.getElementById('cmdInput');
+        inp.value = '';
+        renderCmdResults('');
+        syncBodyLock();
+        setTimeout(() => inp.focus(), 40);
+      }
+
+      function closeCmd() {
+        const m = document.getElementById('cmdModal');
+        m.classList.add('hidden');
+        m.classList.remove('flex');
+        syncBodyLock();
+      }
+
+      function renderCmdResults(query) {
+        const q = query.toLowerCase().trim();
+        const tools = Object.values(TOOLS).filter(t => !q || t.name.toLowerCase().includes(q) || t.short.toLowerCase().includes(q));
+        const pbs = PLAYBOOKS.filter(p => !q || p.title.toLowerCase().includes(q) || p.catName.toLowerCase().includes(q) || p.fixes.toLowerCase().includes(q)).slice(0, 10);
+
+        state.cmdItems = [
+          ...tools.map(t => ({ type: 'tool', id: t.id, title: t.name, sub: t.short })),
+          ...pbs.map(p => ({ type: 'pb', id: p.id, title: p.title, sub: `${p.catName} • ${p.result}` }))
+        ];
+        state.cmdActiveIdx = 0;
+        paintCmdList();
+      }
+
+      function paintCmdList() {
+        const box = document.getElementById('cmdResults');
+        if (!state.cmdItems.length) {
+          box.innerHTML = `<div class="p-6 text-center text-xs text-mutedDark">No matching free tools or playbooks found.</div>`;
+          return;
+        }
+        box.innerHTML = state.cmdItems.map((item, idx) => `
+          <div onclick="window.__cmdSelect(${idx})" class="px-4 py-3 cursor-pointer flex items-center justify-between gap-3 ${idx === state.cmdActiveIdx ? 'bg-obsidian2' : 'hover:bg-obsidian2'}">
+            <div>
+              <div class="text-xs font-bold ${item.type === 'tool' ? 'text-emeraldFree' : 'text-alabaster'}">${item.title}</div>
+              <div class="text-[11px] text-mutedDark">${item.sub}</div>
+            </div>
+            <span class="font-mono text-[10px] font-bold shrink-0 ${item.type === 'tool' ? 'text-emeraldFree' : 'text-vermilion'}">${item.type === 'tool' ? 'FREE TOOL (€0)' : 'FREE PLAYBOOK (€0)'}</span>
+          </div>
+        `).join('');
+      }
+
+      window.__cmdSelect = function (idx) {
+        const item = state.cmdItems[idx];
+        if (!item) return;
+        closeCmd();
+        if (item.type === 'tool') {
+          document.getElementById('my-tools').scrollIntoView({ behavior: 'smooth' });
+        } else {
+          window.__openPlaybook(item.id);
+        }
+      };
+
+      // =====================================================================
+      // 14. URL DEEP LINKS (?pb=m03 & ?stack=t:prospector|p:b03,b02)
+      // =====================================================================
+      function applyUrlParams() {
+        const params = new URLSearchParams(window.location.search);
+        const stackParam = params.get('stack');
+        if (stackParam) {
+          const parts = stackParam.split('|');
+          let imported = false;
+          parts.forEach(part => {
+            if (part.startsWith('t:')) {
+              const ids = part.slice(2).split(',').filter(id => Boolean(TOOLS[id]));
+              if (ids.length) { state.stackTools = [...new Set(ids)]; imported = true; }
+            }
+            if (part.startsWith('p:')) {
+              const ids = part.slice(2).split(',').filter(id => Boolean(PB_MAP[id]));
+              if (ids.length) { state.stackPlaybooks = [...new Set(ids)]; imported = true; }
+            }
+          });
+          if (imported) {
+            persistStack();
+            setTimeout(() => {
+              document.getElementById('stack').scrollIntoView({ behavior: 'smooth' });
+              showToast('Loaded shared Free Stack (€0)!', 'emerald');
+            }, 250);
+          }
+        }
+        const pbParam = params.get('pb');
+        if (pbParam && PB_MAP[pbParam]) {
+          state.popupAutoShown = true;
+          setTimeout(() => window.__openPlaybook(pbParam), 180);
+        }
+      }
+
+      // =====================================================================
+      // 15. BIND ALL EVENTS & BOOT
+      // =====================================================================
+      function bindEvents() {
+        // OS-aware keyboard shortcut label
+        const isMac = /Mac|iPhone|iPad|iPod/i.test(navigator.platform || navigator.userAgent);
+        const shortcutText = isMac ? '⌘K' : 'Ctrl+K';
+        document.getElementById('navKbdHint').textContent = shortcutText;
+        document.getElementById('cmdKbdLabel').textContent = shortcutText;
+
+        // Mobile menu toggle
+        const mobileBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        mobileBtn.addEventListener('click', () => {
+          const open = mobileMenu.classList.toggle('hidden');
+          mobileBtn.setAttribute('aria-expanded', String(!open));
+        });
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+          link.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden');
+            mobileBtn.setAttribute('aria-expanded', 'false');
+          });
+        });
+
+        // Problem Solver
+        document.getElementById('solveProblemBtn').addEventListener('click', () => {
+          runProblemSolver(document.getElementById('problemInput').value);
+        });
+        document.getElementById('problemInput').addEventListener('keydown', e => {
+          if (e.key === 'Enter') runProblemSolver(e.target.value);
+        });
+        document.querySelectorAll('.symptom-chip').forEach(chip => {
+          chip.addEventListener('click', () => {
+            const q = chip.getAttribute('data-q');
+            document.getElementById('problemInput').value = q;
+            runProblemSolver(q);
+          });
+        });
+        document.getElementById('solverLoadStackBtn').addEventListener('click', () => {
+          state.stackTools = [...new Set([...state.stackTools, ...state.lastSolverTools])];
+          state.stackPlaybooks = [...new Set([...state.stackPlaybooks, ...state.lastSolverPlaybooks])];
+          persistStack();
+          renderStack();
+          renderPlaybooks();
+          renderSolverCards();
+          updateToolButtons();
+          document.getElementById('stack').scrollIntoView({ behavior: 'smooth' });
+          showToast('Loaded your Free Action Plan into My Free Stack!', 'emerald');
+        });
+        document.getElementById('solverCopyPlanBtn').addEventListener('click', () => {
+          const txt = `OUTPERFORM — 100% FREE ACTION PLAN (€0)\nGoal: ${state.lastSolverQuery}\n\nFREE AI TOOLS:\n` +
+            state.lastSolverTools.map(id => `- ${TOOLS[id].name}: ${TOOLS[id].github}`).join('\n') +
+            `\n\nFREE PLAYBOOKS:\n` +
+            state.lastSolverPlaybooks.map(id => `- ${PB_MAP[id].title}: ${PB_MAP[id].result}`).join('\n');
+          copyText(txt, 'Free Action Plan copied!');
+        });
+        document.getElementById('solverAutomateBtn').addEventListener('click', () => {
+          window.__openAutoPopup({
+            source: 'Problem Solver',
+            preselect: [...state.lastSolverTools, 'custom'],
+            customLabel: `Custom workflow for: "${state.lastSolverQuery}"`,
+            goal: `I want to automate the solution for: "${state.lastSolverQuery}"`
+          });
+        });
+
+        // Library Goal Filters & Search
+        document.querySelectorAll('.goal-chip').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.goal = btn.getAttribute('data-goal');
+            state.visibleLimit = 24;
+            document.querySelectorAll('.goal-chip').forEach(b => {
+              b.className = b === btn
+                ? 'goal-chip px-4 py-2 rounded-full text-xs font-bold bg-obsidian text-alabaster transition-colors'
+                : 'goal-chip px-4 py-2 rounded-full text-xs font-bold bg-white border border-hairline text-obsidian hover:border-obsidian transition-colors';
+            });
+            renderPlaybooks();
+          });
+        });
+        document.getElementById('librarySearch').addEventListener('input', e => {
+          state.search = e.target.value;
+          state.visibleLimit = 24;
+          renderPlaybooks();
+        });
+        document.getElementById('resetFiltersBtn').addEventListener('click', () => {
+          state.goal = 'ALL';
+          state.cat = 'ALL';
+          state.search = '';
+          state.visibleLimit = 24;
+          document.getElementById('librarySearch').value = '';
+          document.querySelectorAll('.goal-chip').forEach(b => {
+            const isAll = b.getAttribute('data-goal') === 'ALL';
+            b.className = isAll
+              ? 'goal-chip px-4 py-2 rounded-full text-xs font-bold bg-obsidian text-alabaster transition-colors'
+              : 'goal-chip px-4 py-2 rounded-full text-xs font-bold bg-white border border-hairline text-obsidian hover:border-obsidian transition-colors';
+          });
+          renderCategoryTabs();
+          renderPlaybooks();
+        });
+        document.getElementById('showMoreBtn').addEventListener('click', () => {
+          state.visibleLimit += 24;
+          renderPlaybooks();
+        });
+        document.getElementById('showAllBtn').addEventListener('click', () => {
+          state.visibleLimit = 220;
+          renderPlaybooks();
+        });
+
+        // Drawer Actions
+        document.getElementById('closeDrawerBtn').addEventListener('click', closeDrawer);
+        document.getElementById('drawerBackdrop').addEventListener('click', closeDrawer);
+        document.getElementById('drawerShareBtn').addEventListener('click', () => {
+          if (!state.activePlaybookId) return;
+          const url = `${window.location.origin}${window.location.pathname}?pb=${encodeURIComponent(state.activePlaybookId)}`;
+          copyText(url, 'Direct playbook link copied!');
+        });
+        document.getElementById('drawerBusinessContext').addEventListener('input', e => {
+          state.businessContext = e.target.value;
+          try { localStorage.setItem(STORAGE_KEYS.context, state.businessContext); } catch (_) {}
+          if (state.activePlaybookId && PB_MAP[state.activePlaybookId]) {
+            document.getElementById('drawerPromptCode').textContent = buildPlaybookPrompt(PB_MAP[state.activePlaybookId]);
+          }
+        });
+        document.getElementById('drawerCopyBtn').addEventListener('click', () => {
+          copyText(document.getElementById('drawerPromptCode').textContent, 'Prompt copied — paste into ChatGPT or Claude!');
+        });
+        document.getElementById('drawerAddStackBtn').addEventListener('click', () => {
+          if (state.activePlaybookId) window.__togglePlaybookInStack(state.activePlaybookId);
+        });
+        document.getElementById('drawerAutomateBtn').addEventListener('click', () => {
+          const pb = PB_MAP[state.activePlaybookId];
+          if (!pb) return;
+          closeDrawer();
+          window.__openAutoPopup({
+            source: `Playbook: ${pb.title}`,
+            preselect: [pb.toolId, 'custom'],
+            customLabel: `Automate Playbook: "${pb.title}" (${pb.catName})`,
+            goal: `I want to automate the "${pb.title}" playbook so I can ${pb.result.toLowerCase()}.`
+          });
+        });
+
+        // Stack Actions
+        document.getElementById('shareStackBtn').addEventListener('click', () => {
+          if (state.stackTools.length + state.stackPlaybooks.length === 0) {
+            return showToast('Add at least one free tool or playbook to share!', 'vermilion');
+          }
+          const segs = [];
+          if (state.stackTools.length) segs.push(`t:${state.stackTools.join(',')}`);
+          if (state.stackPlaybooks.length) segs.push(`p:${state.stackPlaybooks.join(',')}`);
+          const url = `${window.location.origin}${window.location.pathname}?stack=${encodeURIComponent(segs.join('|'))}`;
+          copyText(url, 'Shareable Free Stack link copied!');
+        });
+        document.getElementById('clearStackBtn').addEventListener('click', () => {
+          state.stackTools = [];
+          state.stackPlaybooks = [];
+          persistStack();
+          renderStack();
+          renderPlaybooks();
+          renderSolverCards();
+          updateToolButtons();
+          syncDrawerStackBtn();
+          showToast('Free Stack cleared', 'vermilion');
+        });
+        document.getElementById('exportKitBtn').addEventListener('click', () => {
+          if (state.stackTools.length + state.stackPlaybooks.length === 0) {
+            return showToast('Add at least one free tool or playbook first!', 'vermilion');
+          }
+          const toolsMd = state.stackTools.map(id => {
+            const t = TOOLS[id];
+            return `- **${t.name}** (€0) — ${t.short}\n  - GitHub: ${t.github}${t.glama ? `\n  - Glama: ${t.glama}` : ''}`;
+          }).join('\n');
+          const pbsMd = state.stackPlaybooks.map((id, i) => {
+            const pb = PB_MAP[id];
+            return `## ${i + 1}. ${pb.title} (${pb.catName} — €0)\n\n${buildPlaybookPrompt(pb)}`;
+          }).join('\n\n---\n\n');
+
+          const doc = `# OUTPERFORM — MY 100% FREE ACTION KIT (€0)\n\n## Free AI Tools Included\n${toolsMd || 'None selected'}\n\n---\n\n# Free Ready-to-Run Playbooks\n\n${pbsMd || 'None selected'}\n`;
+          downloadFile('OUTPERFORM-FREE-ACTION-KIT.md', doc, 'text/markdown');
+        });
+        document.getElementById('automateStackBtn').addEventListener('click', () => {
+          const pre = [...state.stackTools];
+          if (state.stackPlaybooks.length) pre.push('custom');
+          const pbNames = state.stackPlaybooks.map(id => PB_MAP[id]?.title).filter(Boolean).slice(0, 4).join(', ');
+          window.__openAutoPopup({
+            source: 'My Free Stack',
+            preselect: pre.length ? pre : ['prospector', 'custom'],
+            customLabel: pbNames ? `Automate my stack playbooks: ${pbNames}` : 'Any of the 220 Free Playbooks wired directly into your stack',
+            goal: `I want to automate my entire Growth Stack (${state.stackTools.length} tools + ${state.stackPlaybooks.length} playbooks).`
+          });
+        });
+
+        // Killer Automation Popup Events
+        document.getElementById('closeAutoPopupBtn').addEventListener('click', closeAutoPopup);
+        document.getElementById('autoPopupModal').addEventListener('click', e => {
+          if (e.target.id === 'autoPopupModal') closeAutoPopup();
+        });
+        document.querySelectorAll('.timeline-pill').forEach(pill => {
+          pill.addEventListener('click', () => {
+            state.popupTimeline = pill.getAttribute('data-time');
+            document.querySelectorAll('.timeline-pill').forEach(p => {
+              p.className = p === pill
+                ? 'timeline-pill px-3.5 py-1.5 rounded-full text-xs font-bold bg-obsidian text-alabaster'
+                : 'timeline-pill px-3.5 py-1.5 rounded-full text-xs font-bold bg-white border border-hairline text-obsidian hover:border-obsidian';
+            });
+          });
+        });
+
+        document.getElementById('autoPopupForm').addEventListener('submit', e => {
+          e.preventDefault();
+          const name = document.getElementById('popupName').value.trim();
+          const email = document.getElementById('popupEmail').value.trim();
+          const url = document.getElementById('popupUrl').value.trim();
+          const goal = document.getElementById('popupGoal').value.trim();
+          if (!name || !email) {
+            return showToast('Please enter your name and work email!', 'vermilion');
+          }
+          const chosen = POPUP_SERVICES.filter(s => state.popupSelected.includes(s.id));
+          const totalEuro = chosen.reduce((s, x) => s + x.euro, 0);
+          const minH = chosen.reduce((s, x) => s + x.minHrs, 0);
+          const maxH = chosen.reduce((s, x) => s + x.maxHrs, 0);
+
+          const summary = `OUTPERFORM — FREE AUTOMATION BLUEPRINT REQUEST
+--------------------------------------------------
+Name: ${name}
+Work Email: ${email}
+Website / LinkedIn: ${url || 'Not provided'}
+Timeline: ${state.popupTimeline}
+
+SELECTED AUTOMATIONS:
+${chosen.map(c => `- ${c.title} (Replaces €${c.euro}+/mo)`).join('\n') || '- Custom Consultation'}
+
+ESTIMATED IMPACT:
+- Software Replaced: €${totalEuro.toLocaleString()}+ / month
+- Time Reclaimed: ${minH}–${maxH} hours / week
+
+#1 GOAL:
+${goal || 'Automate my highest-leverage growth workflows.'}`;
+
+          document.getElementById('popupSummaryPreview').textContent = summary;
+          const mailSubject = `OUTPERFORM Automation Blueprint Request — ${name}`;
+          document.getElementById('mailtoSummaryBtn').href =
+            `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(mailSubject)}&body=${encodeURIComponent(summary)}`;
+
+          document.getElementById('autoPopupForm').classList.add('hidden');
+          document.getElementById('autoPopupSuccess').classList.remove('hidden');
+          showToast('Your Automation Blueprint Brief is ready to send!', 'emerald');
+        });
+
+        document.getElementById('linkedinSummaryBtn').addEventListener('click', () => {
+          copyText(document.getElementById('popupSummaryPreview').textContent, 'Brief copied — paste it into LinkedIn DM!');
+        });
+        document.getElementById('copySummaryBtn').addEventListener('click', () => {
+          copyText(document.getElementById('popupSummaryPreview').textContent, 'Request Summary copied!');
+        });
+        document.getElementById('downloadBriefBtn').addEventListener('click', () => {
+          downloadFile('OUTPERFORM-AUTOMATION-BRIEF.txt', document.getElementById('popupSummaryPreview').textContent, 'text/plain');
+        });
+        document.getElementById('editBriefBtn').addEventListener('click', () => {
+          document.getElementById('autoPopupSuccess').classList.add('hidden');
+          document.getElementById('autoPopupForm').classList.remove('hidden');
+        });
+
+        // Command Palette
+        document.getElementById('openCmdBtn').addEventListener('click', openCmd);
+        document.getElementById('closeCmdBtn').addEventListener('click', closeCmd);
+        document.getElementById('cmdInput').addEventListener('input', e => renderCmdResults(e.target.value));
+        document.getElementById('cmdInput').addEventListener('keydown', e => {
+          if (e.key === 'ArrowDown') {
+            e.preventDefault();
+            state.cmdActiveIdx = (state.cmdActiveIdx + 1) % Math.max(state.cmdItems.length, 1);
+            paintCmdList();
+          } else if (e.key === 'ArrowUp') {
+            e.preventDefault();
+            state.cmdActiveIdx = (state.cmdActiveIdx - 1 + state.cmdItems.length) % Math.max(state.cmdItems.length, 1);
+            paintCmdList();
+          } else if (e.key === 'Enter') {
+            e.preventDefault();
+            window.__cmdSelect(state.cmdActiveIdx);
+          }
+        });
+        document.getElementById('cmdModal').addEventListener('click', e => {
+          if (e.target.id === 'cmdModal') closeCmd();
+        });
+
+        document.addEventListener('keydown', e => {
+          if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+            e.preventDefault();
+            openCmd();
+          } else if (e.key === 'Escape') {
+            closeCmd();
+            closeDrawer();
+            closeAutoPopup();
+          }
+        });
+      }
+
+      window.addEventListener('DOMContentLoaded', () => {
+        loadPersistedState();
+        applyUrlParams();
+        renderCategoryTabs();
+        renderPlaybooks();
+        renderBundles();
+        renderStack();
+        updateToolButtons();
+        bindEvents();
+        initPopupTriggers();
+        hydrateGitHubStars();
+      });
+    })();
+  </script>
+</body>
+</html>
